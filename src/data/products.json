@@ -55,6 +55,19 @@
     "badges": {
       "vegan": true,
       "glutenFree": true
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1050,6 +1063,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1064,6 +1090,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "29,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "7,8",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1078,6 +1117,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "42,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "11,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1092,6 +1144,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1106,6 +1171,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "10,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1358,6 +1436,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "385",
+        "protein": "6,8",
+        "fat": "23,5",
+        "carbs": "36,4"
+      }
     }
   },
   {
@@ -1400,6 +1494,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "580",
+        "protein": "10,4",
+        "fat": "30,8",
+        "carbs": "66"
+      }
     }
   },
   {
@@ -1470,6 +1578,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "450",
+        "protein": "7,4",
+        "fat": "27,5",
+        "carbs": "42,8"
+      }
     }
   },
   {
@@ -1484,6 +1608,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "455",
+        "protein": "7,5",
+        "fat": "27,8",
+        "carbs": "43,2"
+      }
     }
   },
   {
@@ -1498,6 +1638,23 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "535",
+        "protein": "9",
+        "fat": "32,4",
+        "carbs": "51,6"
+      }
     }
   },
   {
@@ -1512,6 +1669,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "15,5",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "4",
+        "caffeine": "25",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1526,6 +1696,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "23,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "6",
+        "caffeine": "35",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1540,6 +1723,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "263,8",
+        "protein": "6,2",
+        "fat": "5,6",
+        "carbs": "46,2",
+        "caffeine": "0",
+        "salt": "0,22"
+      }
     }
   },
   {
@@ -1554,6 +1752,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "267,8",
+        "protein": "8,2",
+        "fat": "8,2",
+        "carbs": "39,4",
+        "caffeine": "0",
+        "salt": "0,25"
+      }
     }
   },
   {
@@ -1568,6 +1782,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1582,6 +1809,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19,6",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,5",
+        "caffeine": "65",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1596,6 +1836,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "caffeine": "110",
+        "salt": "0"
+      }
     }
   },
   {
@@ -1610,6 +1863,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "113,8",
+        "protein": "6",
+        "fat": "5,5",
+        "carbs": "9,1",
+        "salt": "0,18",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -1624,6 +1892,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "126,2",
+        "protein": "6,2",
+        "fat": "5,8",
+        "carbs": "11,4",
+        "salt": "0,19",
+        "caffeine": "115"
+      }
     }
   },
   {
@@ -1638,6 +1922,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "101,6",
+        "protein": "5,3",
+        "fat": "4,9",
+        "carbs": "8,2",
+        "salt": "0,16",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -1652,6 +1951,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -1666,6 +1978,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4,5",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,6",
+        "salt": "0",
+        "caffeine": "125"
+      }
     }
   },
   {
@@ -1680,6 +2005,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "76,7",
+        "protein": "4",
+        "fat": "4,1",
+        "carbs": "5,9",
+        "salt": "0,15",
+        "caffeine": "60"
+      }
     }
   },
   {
@@ -2454,6 +2795,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "15,5",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "4",
+        "caffeine": "25",
+        "salt": "0"
+      }
     }
   },
   {
@@ -2468,6 +2822,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "23,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "6",
+        "caffeine": "35",
+        "salt": "0"
+      }
     }
   },
   {
@@ -2482,6 +2849,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "267,8",
+        "protein": "8,2",
+        "fat": "8,2",
+        "carbs": "39,4",
+        "caffeine": "0",
+        "salt": "0,25"
+      }
     }
   },
   {
@@ -4441,6 +4824,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "385",
+        "protein": "6,8",
+        "fat": "23,5",
+        "carbs": "36,4"
+      }
     }
   },
   {
@@ -4555,6 +4954,23 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "535",
+        "protein": "9",
+        "fat": "32,4",
+        "carbs": "51,6"
+      }
     }
   },
   {
@@ -4597,6 +5013,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4625,6 +5054,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19,6",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,5",
+        "caffeine": "65",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4653,6 +5095,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "caffeine": "110",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4667,6 +5122,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "113,8",
+        "protein": "6",
+        "fat": "5,5",
+        "carbs": "9,1",
+        "salt": "0,18",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -4723,6 +5193,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "101,6",
+        "protein": "5,3",
+        "fat": "4,9",
+        "carbs": "8,2",
+        "salt": "0,16",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -4737,6 +5222,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -4751,6 +5249,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4,5",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,6",
+        "salt": "0",
+        "caffeine": "125"
+      }
     }
   },
   {
@@ -4807,6 +5318,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "29,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "7,8",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4821,6 +5345,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4835,6 +5372,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "42,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "11,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4877,6 +5427,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -4891,6 +5454,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "10,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -6442,6 +7018,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "385",
+        "protein": "6,8",
+        "fat": "23,5",
+        "carbs": "36,4"
+      }
     }
   },
   {
@@ -6472,7 +7064,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Bal Badem - Çikolata - Yaban Mersini - Damla Sakızı - Çilek - Vanilya - Antep Fıstık - Karadut-Limon-Karamel\n\n"
+    "longDescription": "Bal Badem - Çikolata - Yaban Mersini - Damla Sakızı - Çilek - Vanilya - Antep Fıstık - Karadut-Limon-Karamel\n\n",
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "580",
+        "protein": "10,4",
+        "fat": "30,8",
+        "carbs": "66"
+      }
+    }
   },
   {
     "id": "prod_qdutb2spr",
@@ -6598,6 +7204,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "15,5",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "4",
+        "caffeine": "25",
+        "salt": "0"
+      }
     }
   },
   {
@@ -6612,6 +7231,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "23,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "6",
+        "caffeine": "35",
+        "salt": "0"
+      }
     }
   },
   {
@@ -6626,6 +7258,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -6654,6 +7299,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19,6",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,5",
+        "caffeine": "65",
+        "salt": "0"
+      }
     }
   },
   {
@@ -7099,6 +7757,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -7155,6 +7826,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -7169,6 +7853,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "10,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -7183,6 +7880,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "267,8",
+        "protein": "8,2",
+        "fat": "8,2",
+        "carbs": "39,4",
+        "caffeine": "0",
+        "salt": "0,25"
+      }
     }
   },
   {
@@ -7323,6 +8036,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "caffeine": "110",
+        "salt": "0"
+      }
     }
   },
   {
@@ -7337,6 +8063,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "113,8",
+        "protein": "6",
+        "fat": "5,5",
+        "carbs": "9,1",
+        "salt": "0,18",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -7365,6 +8106,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "126,2",
+        "protein": "6,2",
+        "fat": "5,8",
+        "carbs": "11,4",
+        "salt": "0,19",
+        "caffeine": "115"
+      }
     }
   },
   {
@@ -7393,6 +8150,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "101,6",
+        "protein": "5,3",
+        "fat": "4,9",
+        "carbs": "8,2",
+        "salt": "0,16",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -7407,6 +8179,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -7421,6 +8206,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4,5",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,6",
+        "salt": "0",
+        "caffeine": "125"
+      }
     }
   },
   {
@@ -7952,6 +8750,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -7966,6 +8777,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "126,2",
+        "protein": "6,2",
+        "fat": "5,8",
+        "carbs": "11,4",
+        "salt": "0,19",
+        "caffeine": "115"
+      }
     }
   },
   {
@@ -7980,6 +8807,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "101,6",
+        "protein": "5,3",
+        "fat": "4,9",
+        "carbs": "8,2",
+        "salt": "0,16",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -7994,6 +8836,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -8198,6 +9053,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "113,8",
+        "protein": "6",
+        "fat": "5,5",
+        "carbs": "9,1",
+        "salt": "0,18",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -8212,6 +9082,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "15,5",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "4",
+        "caffeine": "25",
+        "salt": "0"
+      }
     }
   },
   {
@@ -8226,6 +9109,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "267,8",
+        "protein": "8,2",
+        "fat": "8,2",
+        "carbs": "39,4",
+        "caffeine": "0",
+        "salt": "0,25"
+      }
     }
   },
   {
@@ -9880,6 +10779,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "15,5",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "4",
+        "caffeine": "25",
+        "salt": "0"
+      }
     }
   },
   {
@@ -9894,6 +10806,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "23,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "6",
+        "caffeine": "35",
+        "salt": "0"
+      }
     }
   },
   {
@@ -9908,6 +10833,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "263,8",
+        "protein": "6,2",
+        "fat": "5,6",
+        "carbs": "46,2",
+        "caffeine": "0",
+        "salt": "0,22"
+      }
     }
   },
   {
@@ -9922,6 +10862,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "267,8",
+        "protein": "8,2",
+        "fat": "8,2",
+        "carbs": "39,4",
+        "caffeine": "0",
+        "salt": "0,25"
+      }
     }
   },
   {
@@ -9936,6 +10892,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -9950,6 +10919,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19,6",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,5",
+        "caffeine": "65",
+        "salt": "0"
+      }
     }
   },
   {
@@ -9978,6 +10960,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "caffeine": "110",
+        "salt": "0"
+      }
     }
   },
   {
@@ -9992,6 +10987,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -10006,6 +11014,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4,5",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,6",
+        "salt": "0",
+        "caffeine": "125"
+      }
     }
   },
   {
@@ -10034,6 +11055,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "76,7",
+        "protein": "4",
+        "fat": "4,1",
+        "carbs": "5,9",
+        "salt": "0,15",
+        "caffeine": "60"
+      }
     }
   },
   {
@@ -10048,6 +11085,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "113,8",
+        "protein": "6",
+        "fat": "5,5",
+        "carbs": "9,1",
+        "salt": "0,18",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -10062,6 +11114,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "101,6",
+        "protein": "5,3",
+        "fat": "4,9",
+        "carbs": "8,2",
+        "salt": "0,16",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -10090,6 +11157,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "126,2",
+        "protein": "6,2",
+        "fat": "5,8",
+        "carbs": "11,4",
+        "salt": "0,19",
+        "caffeine": "115"
+      }
     }
   },
   {
@@ -10104,6 +11187,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "29,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "7,8",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -10132,6 +11228,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -10160,6 +11269,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "42,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "11,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -10174,6 +11296,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -10188,6 +11323,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "10,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -10566,6 +11714,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "580",
+        "protein": "10,4",
+        "fat": "30,8",
+        "carbs": "66"
+      }
     }
   },
   {
@@ -10931,6 +12093,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19,6",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,5",
+        "caffeine": "65",
+        "salt": "0"
+      }
     }
   },
   {
@@ -11029,6 +12204,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "15,5",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "4",
+        "caffeine": "25",
+        "salt": "0"
+      }
     }
   },
   {
@@ -11043,6 +12231,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "23,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "6",
+        "caffeine": "35",
+        "salt": "0"
+      }
     }
   },
   {
@@ -11057,6 +12258,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "267,8",
+        "protein": "8,2",
+        "fat": "8,2",
+        "carbs": "39,4",
+        "caffeine": "0",
+        "salt": "0,25"
+      }
     }
   },
   {
@@ -11183,6 +12400,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "580",
+        "protein": "10,4",
+        "fat": "30,8",
+        "carbs": "66"
+      }
     }
   },
   {
@@ -11197,6 +12428,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "29,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "7,8",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -11211,6 +12455,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -11225,6 +12482,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "42,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "11,6",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -11267,6 +12537,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "38,1",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "10,7",
+        "caffeine": "0",
+        "salt": "0"
+      }
     }
   },
   {
@@ -12028,6 +13311,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,4",
+        "caffeine": "60",
+        "salt": "0"
+      }
     }
   },
   {
@@ -12056,6 +13352,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "19,6",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "4,5",
+        "caffeine": "65",
+        "salt": "0"
+      }
     }
   },
   {
@@ -12070,6 +13379,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "caffeine": "110",
+        "salt": "0"
+      }
     }
   },
   {
@@ -12084,6 +13406,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "113,8",
+        "protein": "6",
+        "fat": "5,5",
+        "carbs": "9,1",
+        "salt": "0,18",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -12140,6 +13477,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "101,6",
+        "protein": "5,3",
+        "fat": "4,9",
+        "carbs": "8,2",
+        "salt": "0,16",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -12154,6 +13506,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "110"
+      }
     }
   },
   {
@@ -12168,6 +13533,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "4,5",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,6",
+        "salt": "0",
+        "caffeine": "125"
+      }
     }
   },
   {
