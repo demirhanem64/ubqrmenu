@@ -2035,6 +2035,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "3",
+        "protein": "0,2",
+        "fat": "0",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "120"
+      }
     }
   },
   {
@@ -2049,6 +2062,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "60",
+        "protein": "2,4",
+        "fat": "2,4",
+        "carbs": "6,8",
+        "salt": "0,09",
+        "caffeine": "122"
+      }
     }
   },
   {
@@ -2175,6 +2204,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "138",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "34,2",
+        "salt": "0,01",
+        "caffeine": "0"
+      }
     }
   },
   {
@@ -2189,6 +2231,18 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "140,4",
+        "protein": "2,2",
+        "fat": "0,6",
+        "carbs": "32,4",
+        "salt": "0"
+      }
     }
   },
   {
@@ -2446,7 +2500,26 @@
       "Zeytin Yağlı Sos",
       "Simit",
       "Çemen"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "4224",
+        "protein": "93,5",
+        "fat": "277",
+        "carbs": "363"
+      }
+    }
   },
   {
     "id": "prod_x964w5q65",
@@ -2482,7 +2555,26 @@
       "Patates Tava",
       "Sucuk",
       "Simit"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "40,1",
+        "fat": "122",
+        "carbs": "171,1"
+      }
+    }
   },
   {
     "id": "prod_7drpf9qxr",
@@ -2497,7 +2589,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta ve Tere Yağ ile karbonhidrat değeri( 1,36 g)"
+    "longDescription": "Yumurta ve Tere Yağ ile karbonhidrat değeri( 1,36 g)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "299",
+        "protein": "14",
+        "fat": "26,8",
+        "carbs": "1,2"
+      }
+    }
   },
   {
     "id": "prod_tpl1ikm20",
@@ -2512,7 +2618,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ ile karbonhidrat değeri( 4,19 g)"
+    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ ile karbonhidrat değeri( 4,19 g)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "581",
+        "protein": "36,6",
+        "fat": "48,4",
+        "carbs": "2,3"
+      }
+    }
   },
   {
     "id": "prod_sm6qkl7eo",
@@ -2527,7 +2647,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Sucuk ve Tere Yağ ile karbonhidrat değeri( 3,24 g)"
+    "longDescription": "Yumurta, Sucuk ve Tere Yağ ile karbonhidrat değeri( 3,24 g)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "26,8",
+        "fat": "48,6",
+        "carbs": "2"
+      }
+    }
   },
   {
     "id": "prod_b29pnc0o7",
@@ -2542,7 +2676,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Domates, Biber ve Tere Yağ İle karbonhidrat değeri( 31,84 g)"
+    "longDescription": "Yumurta, Domates, Biber ve Tere Yağ İle karbonhidrat değeri( 31,84 g)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "475",
+        "protein": "17,2",
+        "fat": "40",
+        "carbs": "15"
+      }
+    }
   },
   {
     "id": "prod_lnytonpbl",
@@ -2557,7 +2705,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir) karbonhidrat değeri( 1,32 g)"
+    "longDescription": "Yumurta ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir) karbonhidrat değeri( 1,32 g)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "15,3",
+        "fat": "52,1",
+        "carbs": "7,3"
+      }
+    }
   },
   {
     "id": "prod_oxocjsgw3",
@@ -2572,7 +2734,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
+    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "679",
+        "protein": "42,3",
+        "fat": "54,1",
+        "carbs": "8,7"
+      }
+    }
   },
   {
     "id": "prod_1jc8291jd",
@@ -2587,7 +2763,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Beyaz Peynir, Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir) karbonhidrat değeri( 9,03 g)"
+    "longDescription": "Yumurta, Beyaz Peynir, Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir) karbonhidrat değeri( 9,03 g)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "966",
+        "protein": "21,9",
+        "fat": "39,1",
+        "carbs": "8,6"
+      }
+    }
   },
   {
     "id": "prod_awcvfkny5",
@@ -2602,7 +2792,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Sucuk, Kaşar Peynir, Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
+    "longDescription": "Yumurta, Sucuk, Kaşar Peynir, Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "771",
+        "protein": "45,1",
+        "fat": "62,1",
+        "carbs": "12"
+      }
+    }
   },
   {
     "id": "prod_a54b3rxtc",
@@ -2617,7 +2821,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "(Domates, Salatalık ve Zeytin İle Servis Edilir) karbonhidrat değeri( 113,83 g)"
+    "longDescription": "(Domates, Salatalık ve Zeytin İle Servis Edilir) karbonhidrat değeri( 113,83 g)",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1505",
+        "protein": "38,2",
+        "fat": "88,9",
+        "carbs": "142,9"
+      }
+    }
   },
   {
     "id": "prod_rzaz6oc17",
@@ -2632,7 +2850,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "(Domates, Salatalık ve Zeytin İle Servis Edilir) karbonhidrat değeri( 104,58 g)"
+    "longDescription": "(Domates, Salatalık ve Zeytin İle Servis Edilir) karbonhidrat değeri( 104,58 g)",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1289",
+        "protein": "26,3",
+        "fat": "77,3",
+        "carbs": "126,4"
+      }
+    }
   },
   {
     "id": "prod_hq08a6oes",
@@ -2647,7 +2879,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "(Domates, Salatalık ve Zeytin İle Servis Edilir) karbonhidrat değeri(106,16 g)"
+    "longDescription": "(Domates, Salatalık ve Zeytin İle Servis Edilir) karbonhidrat değeri(106,16 g)",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1498",
+        "protein": "44,3",
+        "fat": "92,8",
+        "carbs": "126,5"
+      }
+    }
   },
   {
     "id": "prod_4a8gwmrfs",
@@ -2662,7 +2908,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği Arasında Kaşar peyniri (Mevsim Yeşillikleri ve Patates İle Servis Edilir) karbonhidrat değeri( 87,89 g)"
+    "longDescription": "Tost Ekmeği Arasında Kaşar peyniri (Mevsim Yeşillikleri ve Patates İle Servis Edilir) karbonhidrat değeri( 87,89 g)",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1160",
+        "protein": "34,2",
+        "fat": "74,4",
+        "carbs": "92,7"
+      }
+    }
   },
   {
     "id": "prod_btxc73gp9",
@@ -2677,7 +2937,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) karbonhidrat değeri(85,84 g)"
+    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) karbonhidrat değeri(85,84 g)",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1325",
+        "protein": "42,7",
+        "fat": "88,9",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_b2pkenhnp",
@@ -2706,7 +2980,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle servis edilir. karbonhidrat değeri( 184,66 g)"
+    "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle servis edilir. karbonhidrat değeri( 184,66 g)",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "695",
+        "protein": "18,1",
+        "fat": "44,7",
+        "carbs": "58,2"
+      }
+    }
   },
   {
     "id": "prod_lufu6wc6h",
@@ -2721,7 +3009,20 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Parmak patates karbonhidrat değeri(53 g)"
+    "longDescription": "Parmak patates karbonhidrat değeri(53 g)",
+    "allergenIds": [
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "596",
+        "protein": "4",
+        "fat": "50,2",
+        "carbs": "35"
+      }
+    }
   },
   {
     "id": "prod_grp1z574w",
@@ -2736,7 +3037,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Sigara Böreği, Soğan Halkası, Parmak patates, Nugget, Sosis, Sucuk İle karbonhidrat değeri( 127,63)"
+    "longDescription": "Sigara Böreği, Soğan Halkası, Parmak patates, Nugget, Sosis, Sucuk İle karbonhidrat değeri( 127,63)",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1897",
+        "protein": "41,8",
+        "fat": "151,8",
+        "carbs": "95,9"
+      }
+    }
   },
   {
     "id": "prod_p16bx7dn8",
@@ -2751,7 +3070,23 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates İle karbonhidrat değeri( 93,23 g)"
+    "longDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates İle karbonhidrat değeri( 93,23 g)",
+    "allergenIds": [
+      1,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1685",
+        "protein": "64,1",
+        "fat": "129,8",
+        "carbs": "73,1"
+      }
+    }
   },
   {
     "id": "prod_x5ok115i6",
@@ -2766,7 +3101,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Piliç Bonfile Parçaları, Kaşar Peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 136,41 g)"
+    "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Piliç Bonfile Parçaları, Kaşar Peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 136,41 g)",
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "94,7",
+        "fat": "118,5",
+        "carbs": "116,4"
+      }
+    }
   },
   {
     "id": "prod_zm5h4e9ue",
@@ -2781,7 +3131,23 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Izgara Köfte Parçaları, Kaşar peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 156,63 g)"
+    "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Izgara Köfte Parçaları, Kaşar peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 156,63 g)",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2037",
+        "protein": "73,3",
+        "fat": "141,3",
+        "carbs": "123,6"
+      }
+    }
   },
   {
     "id": "prod_spddhtibn",
@@ -3311,7 +3677,26 @@
       "Zeytin Yağlı Sos",
       "Simit",
       "Çemen"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "4224",
+        "protein": "93,5",
+        "fat": "277",
+        "carbs": "363"
+      }
+    }
   },
   {
     "id": "prod_4h5gaacqu",
@@ -3348,7 +3733,26 @@
       "Patates Tava",
       "Sucuk",
       "Simit"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "40,1",
+        "fat": "122",
+        "carbs": "171,1"
+      }
+    }
   },
   {
     "id": "prod_77lru9vdp",
@@ -3366,7 +3770,21 @@
     "longDescription": "Yumurta ve Tere Yağ ile ( KARBONHİDRAT DEĞERİ 1,36 )",
     "ingredients": [
       "Yumurta ve Tere Yağ"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "299",
+        "protein": "14",
+        "fat": "26,8",
+        "carbs": "1,2"
+      }
+    }
   },
   {
     "id": "prod_g4geebjsu",
@@ -3385,7 +3803,21 @@
     "ingredients": [
       "Yumurta",
       "Kaşar Peynir ve Tere Yağ"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "581",
+        "protein": "36,6",
+        "fat": "48,4",
+        "carbs": "2,3"
+      }
+    }
   },
   {
     "id": "prod_eh96mh1q7",
@@ -3404,7 +3836,21 @@
     "ingredients": [
       "Yumurta",
       "Sucuk ve Tere Yağ"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "26,8",
+        "fat": "48,6",
+        "carbs": "2"
+      }
+    }
   },
   {
     "id": "prod_hioaymu38",
@@ -3424,7 +3870,21 @@
       "Yumurta",
       "Domates",
       "Biber ve Tere Yağ"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "475",
+        "protein": "17,2",
+        "fat": "40",
+        "carbs": "15"
+      }
+    }
   },
   {
     "id": "prod_mse17rcb0",
@@ -3442,7 +3902,21 @@
     "longDescription": "Yumurta ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir) ( KARBONHİDRAT DEĞERİ 1,32 )",
     "ingredients": [
       "Yumurta ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "15,3",
+        "fat": "52,1",
+        "carbs": "7,3"
+      }
+    }
   },
   {
     "id": "prod_p60cxov0q",
@@ -3461,7 +3935,21 @@
     "ingredients": [
       "Yumurta",
       "Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "679",
+        "protein": "42,3",
+        "fat": "54,1",
+        "carbs": "8,7"
+      }
+    }
   },
   {
     "id": "prod_7ffkxvvnt",
@@ -3481,7 +3969,21 @@
       "Yumurta",
       "Beyaz Peynir",
       "Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "966",
+        "protein": "21,9",
+        "fat": "39,1",
+        "carbs": "8,6"
+      }
+    }
   },
   {
     "id": "prod_j499ltkc9",
@@ -3502,7 +4004,21 @@
       "Sucuk",
       "Kaşar Peynir",
       "Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "771",
+        "protein": "45,1",
+        "fat": "62,1",
+        "carbs": "12"
+      }
+    }
   },
   {
     "id": "prod_jcqb2ihy2",
@@ -3517,7 +4033,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "(Domates, Salatalık ve Siyah Zeytin İle Servis Edilir) KARBONHİDRAT DEĞERİ 113,83"
+    "longDescription": "(Domates, Salatalık ve Siyah Zeytin İle Servis Edilir) KARBONHİDRAT DEĞERİ 113,83",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1505",
+        "protein": "38,2",
+        "fat": "88,9",
+        "carbs": "142,9"
+      }
+    }
   },
   {
     "id": "prod_6e4yj9pyp",
@@ -3532,7 +4062,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "(Domates, Salatalık ve Siyah Zeytin İle Servis Edilir) KARBONHİDRAT DEĞERİ 104,58"
+    "longDescription": "(Domates, Salatalık ve Siyah Zeytin İle Servis Edilir) KARBONHİDRAT DEĞERİ 104,58",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1289",
+        "protein": "26,3",
+        "fat": "77,3",
+        "carbs": "126,4"
+      }
+    }
   },
   {
     "id": "prod_cace6gokf",
@@ -3547,7 +4091,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "(Domates, Salatalık ve Siyah Zeytin İle Servis Edilir) KARBONHİDRAT DEĞERİ 106,16"
+    "longDescription": "(Domates, Salatalık ve Siyah Zeytin İle Servis Edilir) KARBONHİDRAT DEĞERİ 106,16",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1498",
+        "protein": "44,3",
+        "fat": "92,8",
+        "carbs": "126,5"
+      }
+    }
   },
   {
     "id": "prod_3g9y052bc",
@@ -3562,7 +4120,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği Arasında Kaşar peyniri (Mevsim Yeşillikleri ve Patates İle Servis Edilir) ( KARBONHİDRAT DEĞERİ 87,89 )"
+    "longDescription": "Tost Ekmeği Arasında Kaşar peyniri (Mevsim Yeşillikleri ve Patates İle Servis Edilir) ( KARBONHİDRAT DEĞERİ 87,89 )",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1160",
+        "protein": "34,2",
+        "fat": "74,4",
+        "carbs": "92,7"
+      }
+    }
   },
   {
     "id": "prod_z5chb4mws",
@@ -3577,7 +4149,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) ( KARBONHİDRAT DEĞERİ 85,84 )"
+    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) ( KARBONHİDRAT DEĞERİ 85,84 )",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1325",
+        "protein": "42,7",
+        "fat": "88,9",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_bcnnd4di2",
@@ -3606,7 +4192,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle ( KARBONHİDRAT DEĞERİ 184,66 )"
+    "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle ( KARBONHİDRAT DEĞERİ 184,66 )",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "695",
+        "protein": "18,1",
+        "fat": "44,7",
+        "carbs": "58,2"
+      }
+    }
   },
   {
     "id": "prod_n269o7zts",
@@ -3700,7 +4300,22 @@
       "Piliç Bonfile Parçaları",
       "Kaşar Peyniri",
       "Mevsim Yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "94,7",
+        "fat": "118,5",
+        "carbs": "116,4"
+      }
+    }
   },
   {
     "id": "prod_98okavxbw",
@@ -3722,7 +4337,23 @@
       "Izgara Köfte Parçaları",
       "Kaşar peyniri",
       "Mevsim Yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2037",
+        "protein": "73,3",
+        "fat": "141,3",
+        "carbs": "123,6"
+      }
+    }
   },
   {
     "id": "prod_jtzqzyzib",
@@ -5844,7 +6475,26 @@
       "Zeytin Yağlı Sos",
       "Simit",
       "Çemen"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "4224",
+        "protein": "93,5",
+        "fat": "277",
+        "carbs": "363"
+      }
+    }
   },
   {
     "id": "prod_57sk98cpo",
@@ -5898,7 +6548,21 @@
     "longDescription": "Yumurta ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 1,36)",
     "ingredients": [
       "Yumurta ve Tere Yağ ile Servis Edilir."
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "299",
+        "protein": "14",
+        "fat": "26,8",
+        "carbs": "1,2"
+      }
+    }
   },
   {
     "id": "prod_ukdb1yd78",
@@ -5917,7 +6581,21 @@
     "ingredients": [
       "Yumurta",
       "Kaşar Peynir ve Tere Yağ ile Servis Edilir."
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "581",
+        "protein": "36,6",
+        "fat": "48,4",
+        "carbs": "2,3"
+      }
+    }
   },
   {
     "id": "prod_68k2ir7qi",
@@ -5936,7 +6614,21 @@
     "ingredients": [
       "Yumurta",
       "Sucuk ve Tere Yağ ile Servis Edilir."
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "26,8",
+        "fat": "48,6",
+        "carbs": "2"
+      }
+    }
   },
   {
     "id": "prod_dz6r9ivfh",
@@ -5956,7 +6648,21 @@
       "Yumurta",
       "Domates",
       "Biber ve Tere Yağ İle Servis Edilir."
-    ]
+    ],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "475",
+        "protein": "17,2",
+        "fat": "40",
+        "carbs": "15"
+      }
+    }
   },
   {
     "id": "prod_lnxn9wjxj",
@@ -5972,7 +6678,21 @@
       "glutenFree": false
     },
     "longDescription": "Yumurta, Tere Yağ İle Servis edilir. (KARBONHİDRAT DEĞERİ: 1,32)",
-    "ingredients": []
+    "ingredients": [],
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "15,3",
+        "fat": "52,1",
+        "carbs": "7,3"
+      }
+    }
   },
   {
     "id": "prod_wzh2x85mb",
@@ -5987,7 +6707,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
+    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "679",
+        "protein": "42,3",
+        "fat": "54,1",
+        "carbs": "8,7"
+      }
+    }
   },
   {
     "id": "prod_xpxhqbcpl",
@@ -6002,7 +6736,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Beyaz Peynir, Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
+    "longDescription": "Yumurta, Beyaz Peynir, Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "966",
+        "protein": "21,9",
+        "fat": "39,1",
+        "carbs": "8,6"
+      }
+    }
   },
   {
     "id": "prod_u9od22ivz",
@@ -6017,7 +6765,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Sucuk, Kaşar Peynir, Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)"
+    "longDescription": "Yumurta, Sucuk, Kaşar Peynir, Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "771",
+        "protein": "45,1",
+        "fat": "62,1",
+        "carbs": "12"
+      }
+    }
   },
   {
     "id": "prod_i29brdx82",
@@ -6350,7 +7112,21 @@
     "ingredients": [
       "Domates",
       "Salatalık ve Siyah Zeytin"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1289",
+        "protein": "26,3",
+        "fat": "77,3",
+        "carbs": "126,4"
+      }
+    }
   },
   {
     "id": "prod_ef8rz9l4s",
@@ -6369,7 +7145,21 @@
     "ingredients": [
       "Domates",
       "Salatalık ve Siyah Zeytin"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1498",
+        "protein": "44,3",
+        "fat": "92,8",
+        "carbs": "126,5"
+      }
+    }
   },
   {
     "id": "prod_pstnrd562",
@@ -6387,7 +7177,21 @@
     "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) (KARBONHİDRAT DEĞERİ: 85,84)\n\n",
     "ingredients": [
       "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1325",
+        "protein": "42,7",
+        "fat": "88,9",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_dq8gf1njh",
@@ -6406,7 +7210,21 @@
     "ingredients": [
       "Tost Ekmeği Arasında Kaşar Peyniri",
       "Mevsim Yeşillikleri ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1160",
+        "protein": "34,2",
+        "fat": "74,4",
+        "carbs": "92,7"
+      }
+    }
   },
   {
     "id": "prod_1zjtov3wv",
@@ -6425,7 +7243,21 @@
     "ingredients": [
       "Domates",
       "Salatalık ve Siyah Zeytin"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1505",
+        "protein": "38,2",
+        "fat": "88,9",
+        "carbs": "142,9"
+      }
+    }
   },
   {
     "id": "prod_8up80ywqs",
@@ -6457,7 +7289,21 @@
     "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle (KARBONHİDRAT DEĞERİ: 184,66)",
     "ingredients": [
       "Mevsim Yeşillikleri ve Parmak Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "695",
+        "protein": "18,1",
+        "fat": "44,7",
+        "carbs": "58,2"
+      }
+    }
   },
   {
     "id": "prod_jf2edzdit",
@@ -6509,7 +7355,22 @@
       "Piliç Bonfile Parçaları",
       "Kaşar Peyniri",
       "Mevsim Yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "94,7",
+        "fat": "118,5",
+        "carbs": "116,4"
+      }
+    }
   },
   {
     "id": "prod_kb68x0teh",
@@ -6531,7 +7392,23 @@
       "Izgara Köfte Parçaları",
       "Kaşar peyniri",
       "Mevsim Yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2037",
+        "protein": "73,3",
+        "fat": "141,3",
+        "carbs": "123,6"
+      }
+    }
   },
   {
     "id": "prod_n53tl5dga",
@@ -8514,7 +9391,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği arasında Kaşar Peyniri ve Patetes ile servis edilir"
+    "longDescription": "Tost Ekmeği arasında Kaşar Peyniri ve Patetes ile servis edilir",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1160",
+        "protein": "34,2",
+        "fat": "74,4",
+        "carbs": "92,7"
+      }
+    }
   },
   {
     "id": "prod_dst5z7gkg",
@@ -8529,7 +9420,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği arasında Kaşar Peyniri, Sucuk, Patates Tava ile servis edilir."
+    "longDescription": "Tost Ekmeği arasında Kaşar Peyniri, Sucuk, Patates Tava ile servis edilir.",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1325",
+        "protein": "42,7",
+        "fat": "88,9",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_etozr7zo4",
@@ -8579,7 +9484,20 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Parmak patates ile servis edilir"
+    "longDescription": "Parmak patates ile servis edilir",
+    "allergenIds": [
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "596",
+        "protein": "4",
+        "fat": "50,2",
+        "carbs": "35"
+      }
+    }
   },
   {
     "id": "prod_2spnwyois",
@@ -9433,7 +10351,26 @@
       "Patates Tava",
       "Sucuk",
       "Simit"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "40,1",
+        "fat": "122",
+        "carbs": "171,1"
+      }
+    }
   },
   {
     "id": "prod_3dkbfqlqb",
@@ -9476,7 +10413,26 @@
       "Zeytin Yağlı Sos",
       "Simit",
       "Çemen"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "4224",
+        "protein": "93,5",
+        "fat": "277",
+        "carbs": "363"
+      }
+    }
   },
   {
     "id": "prod_xfk6f20mz",
@@ -9534,7 +10490,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Tere Yağ İle Servis edilir. (KARBONHİDRAT DEĞERİ: 1,32)\n\n"
+    "longDescription": "Yumurta, Tere Yağ İle Servis edilir. (KARBONHİDRAT DEĞERİ: 1,32)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "15,3",
+        "fat": "52,1",
+        "carbs": "7,3"
+      }
+    }
   },
   {
     "id": "prod_lqfrm82a4",
@@ -9549,7 +10519,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Beyaz Peynir, Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)\n\n"
+    "longDescription": "Yumurta, Beyaz Peynir, Maydanoz ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "966",
+        "protein": "21,9",
+        "fat": "39,1",
+        "carbs": "8,6"
+      }
+    }
   },
   {
     "id": "prod_tyiu1j4sk",
@@ -9564,7 +10548,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)\n\n"
+    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "679",
+        "protein": "42,3",
+        "fat": "54,1",
+        "carbs": "8,7"
+      }
+    }
   },
   {
     "id": "prod_qnohs5uz5",
@@ -9579,7 +10577,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Sucuk, Kaşar Peynir, Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)\n\n"
+    "longDescription": "Yumurta, Sucuk, Kaşar Peynir, Mantar ve Tere Yağ İle (Domates ve Salatalık İle Servis Edilir)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "771",
+        "protein": "45,1",
+        "fat": "62,1",
+        "carbs": "12"
+      }
+    }
   },
   {
     "id": "prod_kukbb96lw",
@@ -9594,7 +10606,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 1,36)\n\n"
+    "longDescription": "Yumurta ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 1,36)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "299",
+        "protein": "14",
+        "fat": "26,8",
+        "carbs": "1,2"
+      }
+    }
   },
   {
     "id": "prod_spu3gtnis",
@@ -9609,7 +10635,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 4,19)\n\n"
+    "longDescription": "Yumurta, Kaşar Peynir ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 4,19)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "581",
+        "protein": "36,6",
+        "fat": "48,4",
+        "carbs": "2,3"
+      }
+    }
   },
   {
     "id": "prod_624zm8kd8",
@@ -9624,7 +10664,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Sucuk ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 3,24)\n\n"
+    "longDescription": "Yumurta, Sucuk ve Tere Yağ ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 3,24)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "547",
+        "protein": "26,8",
+        "fat": "48,6",
+        "carbs": "2"
+      }
+    }
   },
   {
     "id": "prod_0oaj3lppp",
@@ -9639,7 +10693,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Yumurta, Domates, Biber ve Tere Yağ İle Servis Edilir. (KARBONHİDRAT DEĞERİ: 31,84)\n\n"
+    "longDescription": "Yumurta, Domates, Biber ve Tere Yağ İle Servis Edilir. (KARBONHİDRAT DEĞERİ: 31,84)\n\n",
+    "allergenIds": [
+      3,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "475",
+        "protein": "17,2",
+        "fat": "40",
+        "carbs": "15"
+      }
+    }
   },
   {
     "id": "prod_29s48iagr",
@@ -9654,7 +10722,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Domates, Salatalık ve Siyah Zeytin İle Servis Edilir. (KARBONHİDRAT DEĞERİ: 106,16)\n\n"
+    "longDescription": "Domates, Salatalık ve Siyah Zeytin İle Servis Edilir. (KARBONHİDRAT DEĞERİ: 106,16)\n\n",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1498",
+        "protein": "44,3",
+        "fat": "92,8",
+        "carbs": "126,5"
+      }
+    }
   },
   {
     "id": "prod_ypwr1bmsn",
@@ -9669,7 +10751,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Domates, Salatalık ve Siyah Zeytin ile servis edilir. (KARBONHİDRAT DEĞERİ: 113,83)\n\n"
+    "longDescription": "Domates, Salatalık ve Siyah Zeytin ile servis edilir. (KARBONHİDRAT DEĞERİ: 113,83)\n\n",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1505",
+        "protein": "38,2",
+        "fat": "88,9",
+        "carbs": "142,9"
+      }
+    }
   },
   {
     "id": "prod_hwz76ukba",
@@ -9684,7 +10780,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Domates, Salatalık ve Siyah Zeytin İle Servis Edilir. (KARBONHİDRAT DEĞERİ: 104,58)\n\n"
+    "longDescription": "Domates, Salatalık ve Siyah Zeytin İle Servis Edilir. (KARBONHİDRAT DEĞERİ: 104,58)\n\n",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1289",
+        "protein": "26,3",
+        "fat": "77,3",
+        "carbs": "126,4"
+      }
+    }
   },
   {
     "id": "prod_hus9rpja7",
@@ -9699,7 +10809,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri (Mevsim Yeşillikleri ve Patates İle Servis Edilir) (KARBONHİDRAT DEĞERİ: 87,89)\n\n"
+    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri (Mevsim Yeşillikleri ve Patates İle Servis Edilir) (KARBONHİDRAT DEĞERİ: 87,89)\n\n",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1160",
+        "protein": "34,2",
+        "fat": "74,4",
+        "carbs": "92,7"
+      }
+    }
   },
   {
     "id": "prod_z2akrf6xn",
@@ -9714,7 +10838,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) (KARBONHİDRAT DEĞERİ: 85,84)\n\n"
+    "longDescription": "Tost Ekmeği Arasında Kaşar Peyniri ve Sucuk (Mevsim Yeşillikleri ve Patates İle Servis Edilir ) (KARBONHİDRAT DEĞERİ: 85,84)\n\n",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1325",
+        "protein": "42,7",
+        "fat": "88,9",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_74qqth12e",
@@ -10681,7 +11819,23 @@
     "longDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates İle karbonhidrat değeri( 93,23 g)\n\n",
     "ingredients": [
       "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1685",
+        "protein": "64,1",
+        "fat": "129,8",
+        "carbs": "73,1"
+      }
+    }
   },
   {
     "id": "prod_83jed8y00",
@@ -10704,7 +11858,25 @@
       "Nugget",
       "Sosis",
       "Sucuk"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1897",
+        "protein": "41,8",
+        "fat": "151,8",
+        "carbs": "95,9"
+      }
+    }
   },
   {
     "id": "prod_liw5t4pth",
@@ -10720,7 +11892,23 @@
       "glutenFree": false
     },
     "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Izgara Köfte Parçaları, Kaşar peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 156,63 g)\n\n",
-    "ingredients": []
+    "ingredients": [],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2037",
+        "protein": "73,3",
+        "fat": "141,3",
+        "carbs": "123,6"
+      }
+    }
   },
   {
     "id": "prod_z4aetbkju",
@@ -10735,7 +11923,20 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Parmak patates karbonhidrat değeri(53 g)\n\n"
+    "longDescription": "Parmak patates karbonhidrat değeri(53 g)\n\n",
+    "allergenIds": [
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "596",
+        "protein": "4",
+        "fat": "50,2",
+        "carbs": "35"
+      }
+    }
   },
   {
     "id": "prod_r52n28f8k",
@@ -10750,7 +11951,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle servis edilir. karbonhidrat değeri( 184,66 g)\n\n"
+    "longDescription": "Mevsim Yeşillikleri ve Parmak Patates İle servis edilir. karbonhidrat değeri( 184,66 g)\n\n",
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "695",
+        "protein": "18,1",
+        "fat": "44,7",
+        "carbs": "58,2"
+      }
+    }
   },
   {
     "id": "prod_gikpm5kkn",
@@ -10765,7 +11980,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Piliç Bonfile Parçaları, Kaşar Peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 136,41 g)\n\n"
+    "longDescription": "Tortilla Ekmeği Arasında Sotelenmiş Mantar, Renkli biberler, Piliç Bonfile Parçaları, Kaşar Peyniri, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 136,41 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "94,7",
+        "fat": "118,5",
+        "carbs": "116,4"
+      }
+    }
   },
   {
     "id": "prod_kamy80i1h",
@@ -11041,6 +12271,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "3",
+        "protein": "0,2",
+        "fat": "0",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "120"
+      }
     }
   },
   {
@@ -11143,6 +12386,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "60",
+        "protein": "2,4",
+        "fat": "2,4",
+        "carbs": "6,8",
+        "salt": "0,09",
+        "caffeine": "122"
+      }
     }
   },
   {
@@ -12176,6 +13435,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1325",
+        "protein": "42,7",
+        "fat": "88,9",
+        "carbs": "93,9"
+      }
     }
   },
   {
@@ -12190,6 +13463,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      4
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1160",
+        "protein": "34,2",
+        "fat": "74,4",
+        "carbs": "92,7"
+      }
     }
   },
   {
@@ -12746,6 +14033,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1685",
+        "protein": "64,1",
+        "fat": "129,8",
+        "carbs": "73,1"
+      }
     }
   },
   {
@@ -12760,6 +14063,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "596",
+        "protein": "4",
+        "fat": "50,2",
+        "carbs": "35"
+      }
     }
   },
   {
@@ -12774,6 +14090,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "94,7",
+        "fat": "118,5",
+        "carbs": "116,4"
+      }
     }
   },
   {
@@ -12788,6 +14119,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2037",
+        "protein": "73,3",
+        "fat": "141,3",
+        "carbs": "123,6"
+      }
     }
   },
   {
