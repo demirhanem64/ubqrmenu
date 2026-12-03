@@ -117,7 +117,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi Üzerine Cheddar Peyniri, Marul, Turşu, Domates, Mevsim yeşilliği ve Patates İle karbonhidrat değeri( 113,53 g)"
+    "longDescription": "El Yapımı Burger Köftesi Üzerine Cheddar Peyniri, Marul, Turşu, Domates, Mevsim yeşilliği ve Patates İle karbonhidrat değeri( 113,53 g)",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1228",
+        "protein": "40,5",
+        "fat": "85",
+        "carbs": "77,3"
+      }
+    }
   },
   {
     "id": "prod_fk514odc8",
@@ -2953,7 +2971,25 @@
       "Turşu",
       "Domates",
       "Mevsim yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1228",
+        "protein": "40,5",
+        "fat": "85",
+        "carbs": "77,3"
+      }
+    }
   },
   {
     "id": "prod_cqrfs3x4g",
@@ -5078,7 +5114,25 @@
       "Turşu",
       "Domates",
       "Mevsim yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1228",
+        "protein": "40,5",
+        "fat": "85",
+        "carbs": "77,3"
+      }
+    }
   },
   {
     "id": "prod_0vr7bu0xx",
@@ -7708,7 +7762,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi Üzerine Cheddar Peyniri, Marul, Turşu, Domates, Mevsim yeşilliği ve Patates İle karbonhidrat değeri( 113,53 g)\n\n"
+    "longDescription": "El Yapımı Burger Köftesi Üzerine Cheddar Peyniri, Marul, Turşu, Domates, Mevsim yeşilliği ve Patates İle karbonhidrat değeri( 113,53 g)\n\n",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1228",
+        "protein": "40,5",
+        "fat": "85",
+        "carbs": "77,3"
+      }
+    }
   },
   {
     "id": "prod_m35oi95m1",
@@ -9970,6 +10042,24 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1228",
+        "protein": "40,5",
+        "fat": "85",
+        "carbs": "77,3"
+      }
     }
   },
   {
