@@ -8,9 +8,10 @@ interface HeaderProps {
   title: string;
   showBack?: boolean;
   onBack?: () => void;
+  rightAction?: React.ReactNode;
 }
 
-const Header: React.FC<HeaderProps> = ({ title, showBack = true, onBack }) => {
+const Header: React.FC<HeaderProps> = ({ title, showBack = true, onBack, rightAction }) => {
   const navigate = useNavigate();
 
   return (
@@ -27,7 +28,11 @@ const Header: React.FC<HeaderProps> = ({ title, showBack = true, onBack }) => {
       >
         {title}
       </motion.h1>
-      {showBack && <div className="header-spacer" />}
+      {rightAction ? (
+        <div className="header-right-action">{rightAction}</div>
+      ) : (
+        showBack && <div className="header-spacer" />
+      )}
     </header>
   );
 };

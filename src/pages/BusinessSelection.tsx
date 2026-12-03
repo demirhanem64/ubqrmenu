@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import type { Business, Settings } from '../types';
 import { getBusinesses, getSettings } from '../services/dataService';
 import BusinessCard from '../components/BusinessCard';
+import AllergenGuideModal from '../components/AllergenGuideModal';
+import { AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const USAK_LOGO = "/logo.png";
@@ -12,6 +14,7 @@ const BusinessSelection: React.FC = () => {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [showAdPopup, setShowAdPopup] = useState(() => !sessionStorage.getItem('adPopupClosed'));
   const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem('splashPlayed'));
+  const [showAllergenGuide, setShowAllergenGuide] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -169,10 +172,35 @@ const BusinessSelection: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: showSplash ? 3.3 : 0.4, duration: 0.6 }}
-          style={{ marginTop: 'var(--space-2xl)', marginBottom: 'var(--space-lg)' }}
+          style={{ marginTop: 'var(--space-2xl)', marginBottom: 'var(--space-lg)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}
         >
-          <h2 style={{ fontSize: '1.4rem' }}>İşletmenizi Seçin</h2>
+          <h2 style={{ fontSize: '1.4rem', margin: 0 }}>İşletmenizi Seçin</h2>
+          <button
+            type="button"
+            onClick={() => setShowAllergenGuide(true)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '6px 12px',
+              borderRadius: '9999px',
+              background: '#fef2f2',
+              color: '#dc2626',
+              border: '1px solid #fecaca',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              flexShrink: 0,
+            }}
+          >
+            <AlertTriangle size={14} />
+            <span>Alerjen Rehberi</span>
+          </button>
         </motion.div>
+
+        <AllergenGuideModal
+          isOpen={showAllergenGuide}
+          onClose={() => setShowAllergenGuide(false)}
+        />
 
         <motion.div
           initial={{ opacity: 0 }}

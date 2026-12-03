@@ -22,6 +22,29 @@ export interface Category {
   imageUrl?: string;
 }
 
+export interface FoodNutrition {
+  calories?: string; // Kalori (kcal)
+  protein?: string;  // Protein (g)
+  fat?: string;      // Yağ (g)
+  carbs?: string;    // Karbonhidrat (g)
+}
+
+export interface DrinkNutrition {
+  energy?: string;   // Enerji (kcal)
+  protein?: string;  // Protein (g)
+  fat?: string;      // Yağ (g)
+  carbs?: string;    // Karbonhidrat (g)
+  caffeine?: string; // Kafein (mg)
+  salt?: string;     // Tuz (g)
+}
+
+export interface ProductNutrition {
+  isFood?: boolean;
+  isDrink?: boolean;
+  food?: FoodNutrition;
+  drink?: DrinkNutrition;
+}
+
 export interface Product {
   id: string;
   businessId: string;
@@ -34,6 +57,8 @@ export interface Product {
   videoUrl?: string;
   ingredients?: string[];
   allergens?: string[];
+  allergenIds?: number[];
+  nutrition?: ProductNutrition;
   weight?: string;
   badges: {
     vegetarian?: boolean;

@@ -5,6 +5,8 @@ import { getBusinessBySlug, getCategoriesByBusiness, getProductsByCategory } fro
 import Header from '../components/Header';
 import CategoryNav from '../components/CategoryNav';
 import ProductCard from '../components/ProductCard';
+import AllergenGuideModal from '../components/AllergenGuideModal';
+import { AlertTriangle } from 'lucide-react';
 import './Menu.css';
 
 const Menu: React.FC = () => {
@@ -15,6 +17,8 @@ const Menu: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [activeCategoryId, setActiveCategoryId] = useState<string>('');
   const [products, setProducts] = useState<Product[]>([]);
+  const [showAllergenGuide, setShowAllergenGuide] = useState<boolean>(false);
+  const [highlightedAllergens, setHighlightedAllergens] = useState<number[]>([]);
 
   useEffect(() => {
     if (!slug) return;
@@ -26,6 +30,13 @@ const Menu: React.FC = () => {
         return;
       }
       setBusiness(b);
+
+      // Tesis seçildiğinde Alerjen Rehberi oturumda ilk kez otomatik açılır
+      const guideKey = `allergenGuideShown_${b.id}`;
+      if (!sessionStorage.getItem(guideKey)) {
+        sessionStorage.setItem(guideKey, 'true');
+        setShowAllergenGuide(true);
+      }
       
       // Update theme if defined
       if (b.theme) {
@@ -77,7 +88,34 @@ const Menu: React.FC = () => {
 
   return (
     <div>
-      <Header title={business.name} showBack={true} onBack={handleBack} />
+      <Header
+        title={business.name}
+        showBack={true}
+        onBack={handleBack}
+        rightAction={
+          <button
+            type="button"
+            className="header-allergen-btn"
+            onClick={() => {
+              setHighlightedAllergens([]);
+              setShowAllergenGuide(true);
+            }}
+            title="14 Alerjen Bilgilendirme Rehberi"
+          >
+            <AlertTriangle size={14} />
+            <span>Alerjen</span>
+          </button>
+        }
+      />
+
+      <AllergenGuideModal
+        isOpen={showAllergenGuide}
+        onClose={() => {
+          setShowAllergenGuide(false);
+          setHighlightedAllergens([]);
+        }}
+        highlightIds={highlightedAllergens}
+      />
       
       {categories.length > 0 && (
         <CategoryNav 
@@ -127,6 +165,10 @@ const Menu: React.FC = () => {
                   key={product.id} 
                   product={product} 
                   onClick={(id) => navigate(`/${slug}/product/${id}`)}
+                  onAllergenClick={(ids) => {
+                    setHighlightedAllergens(ids);
+                    setShowAllergenGuide(true);
+                  }}
                 />
               ))
             )}

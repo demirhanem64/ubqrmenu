@@ -81,3 +81,74 @@
 .badge-vegan { background-color: #2e7d32; }
 .badge-veg { background-color: #4caf50; }
 .badge-gf { background-color: #f57c00; }
+
+/* Nutrition chips on mobile product card */
+.card-nutrition-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 3px;
+  margin-bottom: 4px;
+}
+
+.card-nutrition-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-nutrition-group-tag {
+  font-size: 0.56rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  line-height: 1;
+}
+
+.card-nutrition-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.card-nutrition-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1.5px 4px;
+  border-radius: 5px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card-nutrition-val {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Allergen pills (icon + number) on mobile product card */
+.card-allergen-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+  margin-bottom: 5px;
+}
+
+.card-allergen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1.5px 4.5px;
+  border-radius: 9999px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.1;
+}

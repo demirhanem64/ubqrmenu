@@ -1,7 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import type { Business, Product, Category, Settings } from '../types';
+import type { Business, Product, Category, Settings, FoodNutrition, DrinkNutrition } from '../types';
 import { getBusinesses, saveDataLocally } from '../services/dataService';
 import BusinessCard from '../components/BusinessCard';
+import QuickNutritionTable from '../components/QuickNutritionTable';
+import { ALLERGENS, AllergenIcon, getProductAllergenIds } from '../constants/allergens';
+import {
+  FOOD_NUTRIENTS,
+  DRINK_NUTRIENTS,
+  NutrientIcon,
+  cleanNutrition,
+  getFoodNutrientItems,
+  getDrinkNutrientItems,
+  guessDefaultNutritionTypes,
+} from '../constants/nutrition';
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
@@ -14,6 +25,7 @@ const TestPage: React.FC = () => {
   
   const [selectedBusinessId, setSelectedBusinessId] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('ALL');
+  const [adminViewMode, setAdminViewMode] = useState<'cards' | 'nutrition'>('cards');
   const [quickPrices, setQuickPrices] = useState<Record<string, string>>({});
   const [quickSaveStatus, setQuickSaveStatus] = useState<Record<string, string>>({});
   
@@ -98,6 +110,48 @@ const TestPage: React.FC = () => {
     setIsSaving(false);
   };
 
+  const openEditProduct = (product: Product) => {
+    const cat = allCategories.find((c) => c.id === product.categoryId);
+    const existingNut = product.nutrition;
+    const guessed = guessDefaultNutritionTypes(cat?.name);
+    setEditingProduct({
+      ...product,
+      allergenIds: getProductAllergenIds(product),
+      nutrition: existingNut && (existingNut.isFood || existingNut.isDrink)
+        ? {
+            isFood: !!existingNut.isFood,
+            isDrink: !!existingNut.isDrink,
+            food: { ...(existingNut.food || {}) },
+            drink: { ...(existingNut.drink || {}) },
+          }
+        : {
+            isFood: guessed.isFood,
+            isDrink: guessed.isDrink,
+            food: {},
+            drink: {},
+          },
+    });
+    setSaveMessage('');
+  };
+
+  const normalizeProductForSave = (prod: Product): Product => {
+    const cleanedNut = cleanNutrition(prod.nutrition);
+    const cleanedAllergens = (prod.allergenIds || []).filter((id) => id >= 1 && id <= 14).sort((a, b) => a - b);
+    const out: Product = {
+      ...prod,
+      allergenIds: cleanedAllergens,
+    };
+    if (cleanedNut) {
+      out.nutrition = cleanedNut;
+    } else {
+      delete out.nutrition;
+    }
+    if (out.allergens && out.allergens.length > 0) {
+      delete out.allergens;
+    }
+    return out;
+  };
+
   const handleProductChange = (field: keyof Product, value: any) => {
     if (!editingProduct) return;
     setEditingProduct({ ...editingProduct, [field]: value });
@@ -107,19 +161,21 @@ const TestPage: React.FC = () => {
     if (!editingProduct) return;
     setIsSaving(true);
     setSaveMessage('');
+
+    const normalized = normalizeProductForSave(editingProduct);
     
     let updatedAllProducts;
-    if (allProducts.find(p => p.id === editingProduct.id)) {
-      updatedAllProducts = allProducts.map(p => p.id === editingProduct.id ? editingProduct : p);
+    if (allProducts.find(p => p.id === normalized.id)) {
+      updatedAllProducts = allProducts.map(p => p.id === normalized.id ? normalized : p);
     } else {
-      updatedAllProducts = [...allProducts, editingProduct];
+      updatedAllProducts = [...allProducts, normalized];
     }
 
     const success = await saveDataLocally('products', updatedAllProducts);
     if (success) {
       setSaveMessage('✅ Ürün bilgisi kaydedildi!');
       setAllProducts(updatedAllProducts);
-      setQuickPrices(prev => { const c = { ...prev }; delete c[editingProduct.id]; return c; });
+      setQuickPrices(prev => { const c = { ...prev }; delete c[normalized.id]; return c; });
       setTimeout(() => { setEditingProduct(null); setSaveMessage(''); }, 1500);
     } else {
       setSaveMessage('❌ Kaydedilirken hata oluştu.');
@@ -177,32 +233,40 @@ const TestPage: React.FC = () => {
     if (!editingProduct) return;
     setIsSaving(true);
     setSaveMessage('');
-    
-    const originalProduct = allProducts.find(p => p.id === editingProduct.id);
-    const searchName = originalProduct ? originalProduct.name.trim().toLocaleLowerCase('tr-TR') : editingProduct.name.trim().toLocaleLowerCase('tr-TR');
+
+    const normalized = normalizeProductForSave(editingProduct);
+    const originalProduct = allProducts.find(p => p.id === normalized.id);
+    const searchName = originalProduct ? originalProduct.name.trim().toLocaleLowerCase('tr-TR') : normalized.name.trim().toLocaleLowerCase('tr-TR');
     
     let updatedAllProducts = allProducts.map(p => {
-      if (p.id === editingProduct.id) {
-        return editingProduct; // Orijinal ürünü her halükarda tam güncelleyelim
+      if (p.id === normalized.id) {
+        return normalized; // Orijinal ürünü her halükarda tam güncelleyelim
       }
       if (p.name.trim().toLocaleLowerCase('tr-TR') === searchName) {
-        return { 
+        const synced: Product = { 
           ...p, 
-          name: editingProduct.name,
-          price: editingProduct.price, 
-          imageUrl: editingProduct.imageUrl, 
-          shortDescription: editingProduct.shortDescription,
-          longDescription: editingProduct.longDescription,
-          allergens: editingProduct.allergens,
-          ingredients: editingProduct.ingredients,
-          badges: editingProduct.badges
+          name: normalized.name,
+          price: normalized.price, 
+          imageUrl: normalized.imageUrl, 
+          shortDescription: normalized.shortDescription,
+          longDescription: normalized.longDescription,
+          allergenIds: normalized.allergenIds,
+          ingredients: normalized.ingredients,
+          badges: normalized.badges
         };
+        if (normalized.nutrition) {
+          synced.nutrition = normalized.nutrition;
+        } else {
+          delete synced.nutrition;
+        }
+        delete synced.allergens;
+        return synced;
       }
       return p;
     });
 
-    if (!originalProduct && !allProducts.find(p => p.id === editingProduct.id)) {
-      updatedAllProducts = [...updatedAllProducts, editingProduct];
+    if (!originalProduct && !allProducts.find(p => p.id === normalized.id)) {
+      updatedAllProducts = [...updatedAllProducts, normalized];
     }
 
     const success = await saveDataLocally('products', updatedAllProducts);
@@ -213,6 +277,93 @@ const TestPage: React.FC = () => {
       setTimeout(() => { setEditingProduct(null); setSaveMessage(''); }, 1500);
     } else {
       setSaveMessage('❌ Kaydedilirken hata oluştu.');
+    }
+    setIsSaving(false);
+  };
+
+  const handleSaveSingleProduct = async (updatedProduct: Product): Promise<boolean> => {
+    const updatedAllProducts = allProducts.map((p) => (p.id === updatedProduct.id ? updatedProduct : p));
+    const success = await saveDataLocally('products', updatedAllProducts);
+    if (success) {
+      setAllProducts(updatedAllProducts);
+      setQuickPrices((prev) => {
+        const copy = { ...prev };
+        delete copy[updatedProduct.id];
+        return copy;
+      });
+    }
+    return success;
+  };
+
+  const handleSyncAllergenNutritionAll = async (sourceProduct: Product): Promise<number> => {
+    const searchName = sourceProduct.name.trim().toLocaleLowerCase('tr-TR');
+    let matchCount = 0;
+
+    const updatedAllProducts = allProducts.map((p) => {
+      if (p.id === sourceProduct.id) {
+        matchCount++;
+        return sourceProduct;
+      }
+      if (p.name.trim().toLocaleLowerCase('tr-TR') === searchName) {
+        matchCount++;
+        const next: Product = {
+          ...p,
+          allergenIds: sourceProduct.allergenIds ? [...sourceProduct.allergenIds] : [],
+        };
+        if (sourceProduct.nutrition) {
+          next.nutrition = sourceProduct.nutrition;
+        } else {
+          delete next.nutrition;
+        }
+        delete next.allergens;
+        return next;
+      }
+      return p;
+    });
+
+    const success = await saveDataLocally('products', updatedAllProducts);
+    if (success) {
+      setAllProducts(updatedAllProducts);
+      return matchCount;
+    }
+    return 0;
+  };
+
+  const handleSaveBatchProducts = async (updatedMap: Record<string, Product>): Promise<boolean> => {
+    const updatedAllProducts = allProducts.map((p) => updatedMap[p.id] || p);
+    const success = await saveDataLocally('products', updatedAllProducts);
+    if (success) {
+      setAllProducts(updatedAllProducts);
+      setQuickPrices({});
+    }
+    return success;
+  };
+
+  const handleModalSyncAllergenNutrition = async () => {
+    if (!editingProduct) return;
+    setIsSaving(true);
+    setSaveMessage('');
+    const normalized = normalizeProductForSave(editingProduct);
+    const exists = allProducts.some((p) => p.id === normalized.id);
+    if (!exists) {
+      const updated = [...allProducts, normalized];
+      const ok = await saveDataLocally('products', updated);
+      if (ok) {
+        setAllProducts(updated);
+        setSaveMessage('✅ Kaydedildi!');
+        setTimeout(() => { setEditingProduct(null); setSaveMessage(''); }, 1500);
+      } else {
+        setSaveMessage('❌ Kaydedilirken hata oluştu.');
+      }
+      setIsSaving(false);
+      return;
+    }
+    const count = await handleSyncAllergenNutritionAll(normalized);
+    if (count > 0) {
+      setSaveMessage(`✅ Alerjen & Besin bilgisi ${count} tesiste eşitlendi!`);
+      setTimeout(() => { setEditingProduct(null); setSaveMessage(''); }, 1500);
+    } else {
+      setSaveMessage('❌ Eşitlenirken hata oluştu.');
     }
     setIsSaving(false);
   };
@@ -303,6 +454,8 @@ const TestPage: React.FC = () => {
   };
 
   const addNewProduct = (categoryId: string) => {
+    const cat = allCategories.find((c) => c.id === categoryId);
+    const guessed = guessDefaultNutritionTypes(cat?.name);
     setEditingProduct({
       id: `prod_${generateId()}`,
       businessId: selectedBusinessId || '',
@@ -311,8 +464,16 @@ const TestPage: React.FC = () => {
       price: 0,
       imageUrl: '/assets/placeholder.jpg',
       shortDescription: '',
+      allergenIds: [],
+      nutrition: {
+        isFood: guessed.isFood,
+        isDrink: guessed.isDrink,
+        food: {},
+        drink: {},
+      },
       badges: { vegan: false, vegetarian: false, glutenFree: false }
     });
+    setSaveMessage('');
   };
 
   if (!selectedBusinessId) {
@@ -529,15 +690,62 @@ const TestPage: React.FC = () => {
           <h1 style={{ margin: 0, fontSize: '1.5rem' }}>{business?.name}</h1>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.82rem', color: '#555', background: '#fff8e1', border: '1px solid #ffe082', padding: '6px 12px', borderRadius: '8px' }}>
-            💡 <b>Hızlı Fiyat:</b> Sol alttaki fiyata tıklayıp değiştirin, <b>Enter</b> veya <b>Tab</b> tuşuna basın. <b>🌍</b> butonu sadece fiyatı tüm tesislerde eşitler.
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              background: '#f1f3f5',
+              padding: '4px',
+              borderRadius: '10px',
+              border: '1px solid #dee2e6',
+              gap: '4px',
+            }}
+          >
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setAdminViewMode('cards')}
+              style={{
+                padding: '6px 14px',
+                borderRadius: '8px',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                background: adminViewMode === 'cards' ? '#fff' : 'transparent',
+                color: adminViewMode === 'cards' ? '#1a1a1a' : '#555',
+                boxShadow: adminViewMode === 'cards' ? '0 1px 4px rgba(0,0,0,0.12)' : 'none',
+              }}
+            >
+              🃏 Kart & Hızlı Fiyat
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setAdminViewMode('nutrition')}
+              style={{
+                padding: '6px 14px',
+                borderRadius: '8px',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                background: adminViewMode === 'nutrition' ? '#dc2626' : 'transparent',
+                color: adminViewMode === 'nutrition' ? '#fff' : '#555',
+                boxShadow: adminViewMode === 'nutrition' ? '0 1px 4px rgba(220,38,38,0.28)' : 'none',
+              }}
+            >
+              ⚡ Hızlı Alerjen & Besin Tablosu
+            </button>
+          </div>
+
           <button className="btn btn-primary" onClick={addNewCategory} style={{ padding: '8px 16px', fontSize: '0.9rem' }}>
             + Yeni Kategori Ekle
           </button>
         </div>
       </div>
+
+      {adminViewMode === 'cards' && (
+        <div style={{ marginBottom: '12px', fontSize: '0.82rem', color: '#555', background: '#fff8e1', border: '1px solid #ffe082', padding: '7px 12px', borderRadius: '8px' }}>
+          💡 <b>Hızlı Fiyat:</b> Sol alttaki fiyata tıklayıp değiştirin, <b>Enter</b> veya <b>Tab</b> tuşuna basın. <b>🌍</b> butonu sadece fiyatı tüm tesislerde eşitler. Hızlı alerjen ve besin girişi için üstteki <b>⚡ Hızlı Alerjen & Besin Tablosu</b> sekmesine geçebilirsiniz.
+        </div>
+      )}
 
       {/* Yatay Kategori Sekmeleri */}
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: 'var(--space-lg)', padding: '12px', background: '#fff', borderRadius: '12px', boxShadow: 'var(--shadow-sm)', alignItems: 'center' }}>
@@ -676,8 +884,8 @@ const TestPage: React.FC = () => {
       )}
 
       {editingProduct && (
-<div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
-          <div className="glass" style={{ width: '100%', maxWidth: '600px', maxHeight: '90vh', overflowY: 'auto', padding: 'var(--space-md)', borderRadius: 'var(--radius-md)', border: '2px solid var(--color-primary)', background: '#fff' }}>
+<div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', overflowY: 'auto' }}>
+          <div className="glass" style={{ width: '100%', maxWidth: '720px', maxHeight: '92vh', overflowY: 'auto', padding: 'var(--space-md)', borderRadius: 'var(--radius-md)', border: '2px solid var(--color-primary)', background: '#fff' }}>
           <h3>Ürün Düzenle: {editingProduct.name}</h3>
           
           <div style={{ marginTop: 'var(--space-sm)' }}>
@@ -718,14 +926,178 @@ const TestPage: React.FC = () => {
             />
           </div>
 
-          <div style={{ marginTop: 'var(--space-sm)' }}>
-            <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '4px' }}>Alerjen Uyarısı (Virgülle ayırın, Örn: Süt ürünleri, Gluten):</label>
-            <input 
-              type="text" 
-              value={editingProduct.allergens?.join(', ') || ''} 
-              onChange={e => handleProductChange('allergens', e.target.value ? e.target.value.split(',').map(s => s.trim()).filter(s => s) : [])}
-              style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
-            />
+          {/* Alerjen Uyarıları (Bakanlık 1-14) */}
+          <div style={{ marginTop: 'var(--space-md)', padding: '12px', background: '#fff5f5', border: '1px solid #fecaca', borderRadius: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <label style={{ fontSize: '0.92rem', fontWeight: 700, color: '#b91c1c' }}>
+                ⚠️ Alerjen Uyarıları (1–14 Bakanlık Listesi)
+              </label>
+              {(editingProduct.allergenIds?.length || 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleProductChange('allergenIds', [])}
+                  style={{ fontSize: '0.75rem', color: '#dc2626', textDecoration: 'underline' }}
+                >
+                  Tümünü Temizle
+                </button>
+              )}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(145px, 1fr))', gap: '6px' }}>
+              {ALLERGENS.map((a) => {
+                const selected = (editingProduct.allergenIds || []).includes(a.id);
+                return (
+                  <button
+                    key={a.id}
+                    type="button"
+                    title={a.name}
+                    onClick={() => {
+                      const prevIds = editingProduct.allergenIds || [];
+                      const nextIds = prevIds.includes(a.id)
+                        ? prevIds.filter((id) => id !== a.id)
+                        : [...prevIds, a.id].sort((x, y) => x - y);
+                      handleProductChange('allergenIds', nextIds);
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '6px 8px',
+                      borderRadius: '8px',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      textAlign: 'left',
+                      background: selected ? '#dc2626' : '#fff',
+                      color: selected ? '#fff' : '#333',
+                      border: selected ? '1.5px solid #991b1b' : '1px solid #e5e7eb',
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        minWidth: '20px',
+                        height: '20px',
+                        borderRadius: '9999px',
+                        background: selected ? 'rgba(255,255,255,0.22)' : '#fee2e2',
+                        color: selected ? '#fff' : '#dc2626',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {a.id}
+                    </span>
+                    <AllergenIcon id={a.id} size={14} />
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.shortName}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Gıda & İçecek Besin Değerleri */}
+          <div style={{ marginTop: 'var(--space-md)', padding: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
+              <label style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1e293b' }}>
+                🥗 Besin Değerleri (Gıda ve/veya İçecek)
+              </label>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', fontWeight: 600, padding: '4px 10px', borderRadius: '8px', background: editingProduct.nutrition?.isFood ? '#fff7ed' : '#fff', border: editingProduct.nutrition?.isFood ? '1.5px solid #fb923c' : '1px solid #cbd5e1', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={!!editingProduct.nutrition?.isFood}
+                    onChange={(e) =>
+                      handleProductChange('nutrition', {
+                        ...(editingProduct.nutrition || {}),
+                        isFood: e.target.checked,
+                      })
+                    }
+                  />
+                  🍽️ Gıda
+                </label>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', fontWeight: 600, padding: '4px 10px', borderRadius: '8px', background: editingProduct.nutrition?.isDrink ? '#eff6ff' : '#fff', border: editingProduct.nutrition?.isDrink ? '1.5px solid #60a5fa' : '1px solid #cbd5e1', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={!!editingProduct.nutrition?.isDrink}
+                    onChange={(e) =>
+                      handleProductChange('nutrition', {
+                        ...(editingProduct.nutrition || {}),
+                        isDrink: e.target.checked,
+                      })
+                    }
+                  />
+                  🥤 İçecek
+                </label>
+              </div>
+            </div>
+
+            {editingProduct.nutrition?.isFood && (
+              <div style={{ marginBottom: editingProduct.nutrition?.isDrink ? '12px' : 0 }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#c2410c', marginBottom: '6px' }}>
+                  🍽️ Gıda Değerleri
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))', gap: '8px' }}>
+                  {FOOD_NUTRIENTS.map((m) => (
+                    <div key={`modal-food-${m.key}`}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', fontWeight: 600, color: m.color, marginBottom: '3px' }}>
+                        <NutrientIcon type={m.key} size={13} />
+                        {m.label} ({m.unit})
+                      </label>
+                      <input
+                        type="text"
+                        placeholder={`Örn: 250`}
+                        value={(editingProduct.nutrition?.food?.[m.key as keyof FoodNutrition] as string) || ''}
+                        onChange={(e) =>
+                          handleProductChange('nutrition', {
+                            ...(editingProduct.nutrition || {}),
+                            isFood: true,
+                            food: {
+                              ...(editingProduct.nutrition?.food || {}),
+                              [m.key]: e.target.value,
+                            },
+                          })
+                        }
+                        style={{ width: '100%', padding: '7px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {editingProduct.nutrition?.isDrink && (
+              <div>
+                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1d4ed8', marginBottom: '6px' }}>
+                  🥤 İçecek Değerleri
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))', gap: '8px' }}>
+                  {DRINK_NUTRIENTS.map((m) => (
+                    <div key={`modal-drink-${m.key}`}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', fontWeight: 600, color: m.color, marginBottom: '3px' }}>
+                        <NutrientIcon type={m.key} size={13} />
+                        {m.label} ({m.unit})
+                      </label>
+                      <input
+                        type="text"
+                        placeholder={m.unit}
+                        value={(editingProduct.nutrition?.drink?.[m.key as keyof DrinkNutrition] as string) || ''}
+                        onChange={(e) =>
+                          handleProductChange('nutrition', {
+                            ...(editingProduct.nutrition || {}),
+                            isDrink: true,
+                            drink: {
+                              ...(editingProduct.nutrition?.drink || {}),
+                              [m.key]: e.target.value,
+                            },
+                          })
+                        }
+                        style={{ width: '100%', padding: '7px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div style={{ marginTop: 'var(--space-sm)' }}>
@@ -781,8 +1153,11 @@ const TestPage: React.FC = () => {
             <button className="btn btn-primary" onClick={handleSaveProduct} disabled={isSaving}>
               {isSaving ? 'Kaydediliyor...' : '💾 Sadece Bu Ürünü Kaydet'}
             </button>
-            <button className="btn btn-primary" onClick={handleApplyToAll} disabled={isSaving} style={{ background: '#28a745' }}>
-              🌍 Tüm İşletmelere Uygula (Aynı isimli ürünler)
+            <button className="btn" onClick={handleModalSyncAllergenNutrition} disabled={isSaving} style={{ background: '#0ea5e9', color: '#fff', fontSize: '0.85rem' }}>
+              🌍 Sadece Alerjen & Besini Eşitle
+            </button>
+            <button className="btn btn-primary" onClick={handleApplyToAll} disabled={isSaving} style={{ background: '#28a745', fontSize: '0.85rem' }}>
+              🌍 Tümünü İşletmelere Uygula
             </button>
             <button className="btn" onClick={() => setEditingProduct(null)} style={{ background: '#e0e0e0', color: '#333' }}>
               İptal
@@ -794,7 +1169,19 @@ const TestPage: React.FC = () => {
         </div>
       )}
 
-      {visibleCategories.map(c => {
+      {adminViewMode === 'nutrition' ? (
+        <QuickNutritionTable
+          categories={visibleCategories}
+          allProducts={allProducts}
+          onSaveSingle={handleSaveSingleProduct}
+          onSyncAllergenNutritionAll={handleSyncAllergenNutritionAll}
+          onSaveBatch={handleSaveBatchProducts}
+          onEditProduct={openEditProduct}
+          onAddProduct={addNewProduct}
+          onEditCategory={setEditingCategory}
+        />
+      ) : (
+      visibleCategories.map(c => {
         const catProducts = allProducts.filter(p => p.categoryId === c.id);
         
         return (
@@ -823,6 +1210,9 @@ const TestPage: React.FC = () => {
                 const currentInputPrice = quickPrices[p.id] !== undefined ? quickPrices[p.id] : String(p.price);
                 const isPriceDirty = Number(currentInputPrice) !== p.price;
                 const statusMsg = quickSaveStatus[p.id];
+                const cardAllergens = getProductAllergenIds(p);
+                const cardFoodNut = getFoodNutrientItems(p.nutrition);
+                const cardDrinkNut = getDrinkNutrientItems(p.nutrition);
 
                 return (
                   <div
@@ -849,7 +1239,7 @@ const TestPage: React.FC = () => {
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
                         <button
-                          onClick={() => setEditingProduct(p)}
+                          onClick={() => openEditProduct(p)}
                           style={{
                             position: 'absolute',
                             top: 8,
@@ -887,6 +1277,56 @@ const TestPage: React.FC = () => {
                           >
                             {p.shortDescription}
                           </p>
+                        )}
+
+                        {(cardFoodNut.length > 0 || cardDrinkNut.length > 0) && (
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px', marginTop: '5px' }}>
+                            {[...cardFoodNut, ...cardDrinkNut].map((item, idx) => (
+                              <span
+                                key={`${item.meta.key}-${idx}`}
+                                title={`${item.meta.label}: ${item.value}`}
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '2px',
+                                  padding: '1px 5px',
+                                  borderRadius: '5px',
+                                  fontSize: '0.68rem',
+                                  fontWeight: 600,
+                                  color: item.meta.color,
+                                  background: item.meta.bgColor,
+                                }}
+                              >
+                                <NutrientIcon type={item.meta.key} size={10} />
+                                {item.compactValue}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {cardAllergens.length > 0 && (
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px', marginTop: '4px' }}>
+                            {cardAllergens.map((id) => (
+                              <span
+                                key={id}
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '2px',
+                                  padding: '1px 5px',
+                                  borderRadius: '9999px',
+                                  background: '#fef2f2',
+                                  color: '#b91c1c',
+                                  border: '1px solid #fecaca',
+                                  fontSize: '0.68rem',
+                                  fontWeight: 700,
+                                }}
+                              >
+                                <AllergenIcon id={id} size={10} />
+                                {id}
+                              </span>
+                            ))}
+                          </div>
                         )}
                       </div>
                     </div>
@@ -980,7 +1420,8 @@ const TestPage: React.FC = () => {
             </div>
           </div>
         );
-      })}
+      })
+      )}
       {businessCategories.length === 0 && <p>Bu işletme için kategori bulunamadı.</p>}
     </div>
   );
