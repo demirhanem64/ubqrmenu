@@ -26,7 +26,23 @@
     "price": 280,
     "imageUrl": "https://images.unsplash.com/photo-1544025162-831e5c26b8cb?auto=format&fit=crop&q=80&w=800",
     "weight": "200g",
-    "badges": {}
+    "badges": {},
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1138",
+        "protein": "44,6",
+        "fat": "55,8",
+        "carbs": "114,8"
+      }
+    }
   },
   {
     "id": "p-3",
@@ -185,7 +201,26 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi, Mexican Sos, Cheddar Peyniri, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 80 g)\n\n"
+    "longDescription": "El Yapımı Burger Köftesi, Mexican Sos, Cheddar Peyniri, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 80 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1277",
+        "protein": "41,8",
+        "fat": "86",
+        "carbs": "86,9"
+      }
+    }
   },
   {
     "id": "prod_d2jyadghf",
@@ -200,7 +235,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle karbonhidrat değeri( 131,77 g)\n\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle karbonhidrat değeri( 131,77 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1424",
+        "protein": "74,8",
+        "fat": "67,3",
+        "carbs": "133,1"
+      }
+    }
   },
   {
     "id": "prod_6ugnxaync",
@@ -215,7 +265,24 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle karbonhidrat değeri( 130,08 g)\n\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle karbonhidrat değeri( 130,08 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1694",
+        "protein": "87,5",
+        "fat": "95,4",
+        "carbs": "122,4"
+      }
+    }
   },
   {
     "id": "prod_4gd5llp7f",
@@ -238,7 +305,23 @@
       "Mantar",
       "Biber",
       "Mısır ve Zeytin"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1455",
+        "protein": "74,5",
+        "fat": "68",
+        "carbs": "139,1"
+      }
+    }
   },
   {
     "id": "prod_m812mmu77",
@@ -264,7 +347,25 @@
       "Zeytin",
       "Sucuk",
       "Sosis ve Salam"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1930",
+        "protein": "97,4",
+        "fat": "110,6",
+        "carbs": "140"
+      }
+    }
   },
   {
     "id": "prod_t93g0gzka",
@@ -285,7 +386,22 @@
       "BEYAZ PEYNİR",
       "MOZERELLA",
       "KAŞAR"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2203",
+        "protein": "105,7",
+        "fat": "140,4",
+        "carbs": "127,7"
+      }
+    }
   },
   {
     "id": "prod_6law3n6qo",
@@ -307,7 +423,26 @@
       "MANTAR",
       "MISIR",
       "BBQ SOS"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1730",
+        "protein": "120,3",
+        "fat": "72,5",
+        "carbs": "149,3"
+      }
+    }
   },
   {
     "id": "prod_nq1bnec2f",
@@ -328,7 +463,22 @@
       "Mantar",
       "Köri Baharatı",
       "Krema Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1664",
+        "protein": "69,2",
+        "fat": "112,1",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_30djkdndk",
@@ -351,7 +501,25 @@
       "Mısır",
       "Barbekü Sos",
       "Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1237",
+        "protein": "64,3",
+        "fat": "50,2",
+        "carbs": "131,4"
+      }
+    }
   },
   {
     "id": "prod_yd268zs6e",
@@ -366,7 +534,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "karbonhidrat değeri( 97,7 g)"
+    "longDescription": "karbonhidrat değeri( 97,7 g)",
+    "allergenIds": [
+      4,
+      6,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1202",
+        "protein": "62,4",
+        "fat": "70,4",
+        "carbs": "81,6"
+      }
+    }
   },
   {
     "id": "prod_4fvwtxhab",
@@ -388,7 +571,25 @@
       "Mexican Sos",
       "Mexican Fasulye",
       "Renkli Biberler Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1153",
+        "protein": "64,9",
+        "fat": "53,8",
+        "carbs": "102"
+      }
+    }
   },
   {
     "id": "prod_5loble5y6",
@@ -409,7 +610,21 @@
       "Mantar",
       "Krema",
       "Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1603",
+        "protein": "66,5",
+        "fat": "109,5",
+        "carbs": "83"
+      }
+    }
   },
   {
     "id": "prod_m6i1cagyq",
@@ -430,7 +645,22 @@
       "Mantar",
       "Fesleğen",
       "Krema. Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9,
+      11
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1886",
+        "protein": "68,5",
+        "fat": "139,2",
+        "carbs": "85,4"
+      }
+    }
   },
   {
     "id": "prod_g6326kdlo",
@@ -451,7 +681,21 @@
       "Dağ Kekiği",
       "Krema",
       "Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1631",
+        "protein": "67,4",
+        "fat": "110,2",
+        "carbs": "89,4"
+      }
+    }
   },
   {
     "id": "prod_o3daudkrv",
@@ -471,7 +715,23 @@
       "Izgara Köfte Yanında Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1138",
+        "protein": "44,6",
+        "fat": "55,8",
+        "carbs": "114,8"
+      }
+    }
   },
   {
     "id": "prod_l7ec1ixlh",
@@ -490,7 +750,24 @@
     "ingredients": [
       "Domates Sos",
       "Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "11565",
+        "protein": "37,6",
+        "fat": "44,3",
+        "carbs": "152,5"
+      }
+    }
   },
   {
     "id": "prod_q1nlj50fq",
@@ -509,7 +786,26 @@
     "ingredients": [
       "Pesto Sos",
       "Krema ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2055",
+        "protein": "43,5",
+        "fat": "136,6",
+        "carbs": "157,5"
+      }
+    }
   },
   {
     "id": "prod_oyp66hbxi",
@@ -528,7 +824,26 @@
     "ingredients": [
       "Acılı Domates Sos",
       "Siyah Zeytin ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1487",
+        "protein": "38,4",
+        "fat": "76,8",
+        "carbs": "162,6"
+      }
+    }
   },
   {
     "id": "prod_ofydbfb8r",
@@ -548,7 +863,26 @@
       "Piliç Bonfile",
       "Mantar",
       "Krema ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2220",
+        "protein": "74,6",
+        "fat": "140,1",
+        "carbs": "158,8"
+      }
+    }
   },
   {
     "id": "prod_vdje0nxzv",
@@ -569,7 +903,25 @@
       "Krema",
       "Mantar",
       "Piliç Bonfile ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2158",
+        "protein": "77,8",
+        "fat": "127,4",
+        "carbs": "175,9"
+      }
+    }
   },
   {
     "id": "prod_dpcw2f3l0",
@@ -591,7 +943,27 @@
       "Kroton Ekmek",
       "Kurutulmuş Domates",
       "Kaşar peynir ve Çeri Domates ve Sezar Sos"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1145",
+        "protein": "55,2",
+        "fat": "85,9",
+        "carbs": "39,8"
+      }
+    }
   },
   {
     "id": "prod_2g9ep1hqe",
@@ -612,7 +984,24 @@
       "TAVUK",
       "MISIR",
       "HAVUÇ"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "485",
+        "protein": "52,5",
+        "fat": "16,9",
+        "carbs": "33,8"
+      }
+    }
   },
   {
     "id": "prod_9emsb8lf5",
@@ -631,7 +1020,23 @@
     "ingredients": [
       "MANTI",
       "YOĞURT. TEREYAĞI"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "197",
+        "protein": "26,9",
+        "fat": "29,9",
+        "carbs": "107,6"
+      }
+    }
   },
   {
     "id": "prod_finjgbtdg",
@@ -3076,7 +3481,26 @@
       "Turşu",
       "Domates",
       "Mevsim Yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1277",
+        "protein": "41,8",
+        "fat": "86",
+        "carbs": "86,9"
+      }
+    }
   },
   {
     "id": "prod_1sr0yputi",
@@ -3095,7 +3519,22 @@
     "ingredients": [
       "Pizza Peyniri",
       "Napoliten Sos ve Domates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1424",
+        "protein": "74,8",
+        "fat": "67,3",
+        "carbs": "133,1"
+      }
+    }
   },
   {
     "id": "prod_vvox7qh5z",
@@ -3115,7 +3554,22 @@
       "Pizza Peyniri",
       "Cheddar Peynir",
       "Beyaz Peynir ve Çeçil Peyniri"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2203",
+        "protein": "105,7",
+        "fat": "140,4",
+        "carbs": "127,7"
+      }
+    }
   },
   {
     "id": "prod_gpxhezuzc",
@@ -3157,7 +3611,24 @@
     "ingredients": [
       "Pizza Peyniri",
       "Pizza Sosu ve Sucuk"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1694",
+        "protein": "87,5",
+        "fat": "95,4",
+        "carbs": "122,4"
+      }
+    }
   },
   {
     "id": "prod_f03wll3rm",
@@ -3180,7 +3651,23 @@
       "Mantar",
       "Biber",
       "Mısır ve Zeytin"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1455",
+        "protein": "74,5",
+        "fat": "68",
+        "carbs": "139,1"
+      }
+    }
   },
   {
     "id": "prod_pxlf3sj4z",
@@ -3228,7 +3715,25 @@
       "Zeytin",
       "Sucuk",
       "Sosis ve Salam"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1930",
+        "protein": "97,4",
+        "fat": "110,6",
+        "carbs": "140"
+      }
+    }
   },
   {
     "id": "prod_v8uuezuyt",
@@ -3250,7 +3755,22 @@
       "Köri Baharatı",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1664",
+        "protein": "69,2",
+        "fat": "112,1",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_274e4azl6",
@@ -3273,7 +3793,25 @@
       "Mısır",
       "Barbekü Sos",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1237",
+        "protein": "64,3",
+        "fat": "50,2",
+        "carbs": "131,4"
+      }
+    }
   },
   {
     "id": "prod_nxmfb2iqr",
@@ -3295,7 +3833,22 @@
       "Fesleğen",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9,
+      11
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1886",
+        "protein": "68,5",
+        "fat": "139,2",
+        "carbs": "85,4"
+      }
+    }
   },
   {
     "id": "prod_aloq44kbd",
@@ -3318,7 +3871,25 @@
       "Mexican Fasulye",
       "Renkli Biberler",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1153",
+        "protein": "64,9",
+        "fat": "53,8",
+        "carbs": "102"
+      }
+    }
   },
   {
     "id": "prod_zfuhuy5ac",
@@ -3340,7 +3911,21 @@
       "Kekik",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1631",
+        "protein": "67,4",
+        "fat": "110,2",
+        "carbs": "89,4"
+      }
+    }
   },
   {
     "id": "prod_vvor9jjxr",
@@ -3362,7 +3947,22 @@
       "Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      6,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1202",
+        "protein": "62,4",
+        "fat": "70,4",
+        "carbs": "81,6"
+      }
+    }
   },
   {
     "id": "prod_ct9x0gp1v",
@@ -3402,7 +4002,21 @@
       "Mantar",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1603",
+        "protein": "66,5",
+        "fat": "109,5",
+        "carbs": "83"
+      }
+    }
   },
   {
     "id": "prod_4469448ga",
@@ -3443,7 +4057,23 @@
       "Izgara Köfte Yanında Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1138",
+        "protein": "44,6",
+        "fat": "55,8",
+        "carbs": "114,8"
+      }
+    }
   },
   {
     "id": "prod_2o2zehgwk",
@@ -3462,7 +4092,23 @@
     "ingredients": [
       "Süzme yoğurt",
       "Tereyağlı Sos ve isteğe bağlı Sarımsak"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "197",
+        "protein": "26,9",
+        "fat": "29,9",
+        "carbs": "107,6"
+      }
+    }
   },
   {
     "id": "prod_x9t98n6kb",
@@ -3481,7 +4127,24 @@
     "ingredients": [
       "Domates Sos",
       "Taze fesleğen ve Kaşar peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "11565",
+        "protein": "37,6",
+        "fat": "44,3",
+        "carbs": "152,5"
+      }
+    }
   },
   {
     "id": "prod_lml2jrya0",
@@ -3499,7 +4162,26 @@
     "longDescription": "Pesto Soslu Krema ve Kaşar Peynir ile ( KARBONHİDRAT DEĞERİ 207,08 )\n",
     "ingredients": [
       "Pesto Soslu Krema ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2055",
+        "protein": "43,5",
+        "fat": "136,6",
+        "carbs": "157,5"
+      }
+    }
   },
   {
     "id": "prod_3yhdm4eoe",
@@ -3539,7 +4221,25 @@
       "Krema",
       "Mantar",
       "Piliç Bonfile ve Kaşar"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2158",
+        "protein": "77,8",
+        "fat": "127,4",
+        "carbs": "175,9"
+      }
+    }
   },
   {
     "id": "prod_yhhdn767e",
@@ -3560,7 +4260,26 @@
       "Mantar",
       "Krema",
       "Fesleğen ve Kaşar"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2220",
+        "protein": "74,6",
+        "fat": "140,1",
+        "carbs": "158,8"
+      }
+    }
   },
   {
     "id": "prod_7f3ovwv6p",
@@ -3583,7 +4302,24 @@
       "Kurutulmuş Domates",
       "Kaşar Peynir",
       "Çeri Domates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "485",
+        "protein": "52,5",
+        "fat": "16,9",
+        "carbs": "33,8"
+      }
+    }
   },
   {
     "id": "prod_1hkcfw20a",
@@ -3606,7 +4342,27 @@
       "Kurutulmuş Domates",
       "Kaşar Peynir",
       "Çeri Domates ve Sezar Sos"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1145",
+        "protein": "55,2",
+        "fat": "85,9",
+        "carbs": "39,8"
+      }
+    }
   },
   {
     "id": "prod_jr4xffesc",
@@ -4721,7 +5477,22 @@
       "Köri Baharatı",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1664",
+        "protein": "69,2",
+        "fat": "112,1",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_44gmlwrju",
@@ -4744,7 +5515,25 @@
       "Mısır",
       "Barbekü Sos",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1237",
+        "protein": "64,3",
+        "fat": "50,2",
+        "carbs": "131,4"
+      }
+    }
   },
   {
     "id": "prod_w0lhkvc6h",
@@ -4765,7 +5554,21 @@
       "Mantar",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1603",
+        "protein": "66,5",
+        "fat": "109,5",
+        "carbs": "83"
+      }
+    }
   },
   {
     "id": "prod_r6tjw37qa",
@@ -4787,7 +5590,22 @@
       "Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      6,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1202",
+        "protein": "62,4",
+        "fat": "70,4",
+        "carbs": "81,6"
+      }
+    }
   },
   {
     "id": "prod_upc5k23li",
@@ -4810,7 +5628,25 @@
       "Mexican Fasulye",
       "Renkli Biberler",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1153",
+        "protein": "64,9",
+        "fat": "53,8",
+        "carbs": "102"
+      }
+    }
   },
   {
     "id": "prod_pb2dtotug",
@@ -4832,7 +5668,21 @@
       "Kekik",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1631",
+        "protein": "67,4",
+        "fat": "110,2",
+        "carbs": "89,4"
+      }
+    }
   },
   {
     "id": "prod_41bjd76s1",
@@ -4854,7 +5704,22 @@
       "Fesleğen",
       "Krema",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9,
+      11
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1886",
+        "protein": "68,5",
+        "fat": "139,2",
+        "carbs": "85,4"
+      }
+    }
   },
   {
     "id": "prod_goh9jhoy1",
@@ -4874,7 +5739,23 @@
       "Izgara Köfte Yanında Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1138",
+        "protein": "44,6",
+        "fat": "55,8",
+        "carbs": "114,8"
+      }
+    }
   },
   {
     "id": "prod_43zztcpr6",
@@ -5239,7 +6120,26 @@
       "Turşu",
       "Domates",
       "Mevsim Yeşilliği ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1277",
+        "protein": "41,8",
+        "fat": "86",
+        "carbs": "86,9"
+      }
+    }
   },
   {
     "id": "prod_hmf5ulm0r",
@@ -5257,7 +6157,26 @@
     "longDescription": "Pesto Soslu Krema ve Kaşar Peynir ile... (KARBONHİDRAT DEĞERİ: 207,08)",
     "ingredients": [
       "Pesto Soslu Krema ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2055",
+        "protein": "43,5",
+        "fat": "136,6",
+        "carbs": "157,5"
+      }
+    }
   },
   {
     "id": "prod_m2xk1bq27",
@@ -5297,7 +6216,25 @@
       "Krema",
       "Mantar",
       "Piliç Bonfile ve Kaşar"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2158",
+        "protein": "77,8",
+        "fat": "127,4",
+        "carbs": "175,9"
+      }
+    }
   },
   {
     "id": "prod_6rsjt7jz7",
@@ -5318,7 +6255,26 @@
       "Mantar",
       "Krema",
       "Fesleğen ve Kaşar"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2220",
+        "protein": "74,6",
+        "fat": "140,1",
+        "carbs": "158,8"
+      }
+    }
   },
   {
     "id": "prod_id0tn4t4e",
@@ -5362,7 +6318,24 @@
       "Kurutulmuş Domates",
       "Kaşar Peynir",
       "Çeri Domates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "485",
+        "protein": "52,5",
+        "fat": "16,9",
+        "carbs": "33,8"
+      }
+    }
   },
   {
     "id": "prod_z3rl9ziwb",
@@ -5385,7 +6358,27 @@
       "Kurutulmuş Domates",
       "Kaşar Peynir",
       "Çeri Domates ve Sezar Sos"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1145",
+        "protein": "55,2",
+        "fat": "85,9",
+        "carbs": "39,8"
+      }
+    }
   },
   {
     "id": "prod_bjzdo6a2y",
@@ -5404,7 +6397,24 @@
     "ingredients": [
       "Domates Sos",
       "Taze fesleğen ve Kaşar peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "11565",
+        "protein": "37,6",
+        "fat": "44,3",
+        "carbs": "152,5"
+      }
+    }
   },
   {
     "id": "prod_6zj6euo9t",
@@ -7122,7 +8132,25 @@
       "Sucuk",
       "Sosis ve Salam"
     ],
-    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır, Zeytin, Sucuk, Sosis ve Salam İle karbonhidrat değeri( 197,7 g)"
+    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır, Zeytin, Sucuk, Sosis ve Salam İle karbonhidrat değeri( 197,7 g)",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1930",
+        "protein": "97,4",
+        "fat": "110,6",
+        "carbs": "140"
+      }
+    }
   },
   {
     "id": "prod_gghd19x26",
@@ -7141,7 +8169,22 @@
     "ingredients": [
       "Pizza Peyniri",
       "Pizza Sosu ve Domates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1424",
+        "protein": "74,8",
+        "fat": "67,3",
+        "carbs": "133,1"
+      }
+    }
   },
   {
     "id": "prod_kobvl8cy0",
@@ -7856,7 +8899,26 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi, Mexican Sos, Cheddar Peyniri, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 80 g)\n\n"
+    "longDescription": "El Yapımı Burger Köftesi, Mexican Sos, Cheddar Peyniri, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 80 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1277",
+        "protein": "41,8",
+        "fat": "86",
+        "carbs": "86,9"
+      }
+    }
   },
   {
     "id": "prod_k9awpjwhv",
@@ -7912,7 +8974,26 @@
       "MANTAR",
       "MISIR",
       "BBQ SOS"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1730",
+        "protein": "120,3",
+        "fat": "72,5",
+        "carbs": "149,3"
+      }
+    }
   },
   {
     "id": "prod_5yb3hvbur",
@@ -7933,7 +9014,22 @@
       "BEYAZ PEYNİR",
       "MOZERELLA",
       "KAŞAR"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2203",
+        "protein": "105,7",
+        "fat": "140,4",
+        "carbs": "127,7"
+      }
+    }
   },
   {
     "id": "prod_ajvij604o",
@@ -7959,7 +9055,25 @@
       "Zeytin",
       "Sucuk",
       "Sosis ve Salam"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1930",
+        "protein": "97,4",
+        "fat": "110,6",
+        "carbs": "140"
+      }
+    }
   },
   {
     "id": "prod_1i6tqchxb",
@@ -7974,7 +9088,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle karbonhidrat değeri( 131,77 g)\n\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle karbonhidrat değeri( 131,77 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1424",
+        "protein": "74,8",
+        "fat": "67,3",
+        "carbs": "133,1"
+      }
+    }
   },
   {
     "id": "prod_iqamwr9u2",
@@ -7989,7 +9118,24 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle karbonhidrat değeri( 130,08 g)\n\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle karbonhidrat değeri( 130,08 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1694",
+        "protein": "87,5",
+        "fat": "95,4",
+        "carbs": "122,4"
+      }
+    }
   },
   {
     "id": "prod_v5wr00jp8",
@@ -8012,7 +9158,23 @@
       "Mantar",
       "Biber",
       "Mısır ve Zeytin"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1455",
+        "protein": "74,5",
+        "fat": "68",
+        "carbs": "139,1"
+      }
+    }
   },
   {
     "id": "prod_plqshrft4",
@@ -8027,7 +9189,23 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "MANTI, YOĞURT. TEREYAĞI\n\n"
+    "longDescription": "MANTI, YOĞURT. TEREYAĞI\n\n",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "197",
+        "protein": "26,9",
+        "fat": "29,9",
+        "carbs": "107,6"
+      }
+    }
   },
   {
     "id": "prod_gp4kp77li",
@@ -8047,7 +9225,26 @@
       "Piliç Bonfile",
       "Mantar",
       "Krema ve Kaşar Peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2220",
+        "protein": "74,6",
+        "fat": "140,1",
+        "carbs": "158,8"
+      }
+    }
   },
   {
     "id": "prod_0wi7tzvli",
@@ -8066,7 +9263,26 @@
     "ingredients": [
       "Acılı Domates Sos",
       "Siyah Zeytin ve Kaşar peyniri"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1487",
+        "protein": "38,4",
+        "fat": "76,8",
+        "carbs": "162,6"
+      }
+    }
   },
   {
     "id": "prod_haqsgz6ev",
@@ -8087,7 +9303,25 @@
       "Krema",
       "Mantar",
       "Piliç Bonfile ve Kaşar Peyniri"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2158",
+        "protein": "77,8",
+        "fat": "127,4",
+        "carbs": "175,9"
+      }
+    }
   },
   {
     "id": "prod_wiqasd9k1",
@@ -8106,7 +9340,24 @@
     "ingredients": [
       "Domates Sos",
       "Kaşar Peyniri"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "11565",
+        "protein": "37,6",
+        "fat": "44,3",
+        "carbs": "152,5"
+      }
+    }
   },
   {
     "id": "prod_lw4xqkzuv",
@@ -8125,7 +9376,26 @@
     "ingredients": [
       "Pesto Sos",
       "Krema ve Kaşar Peyniri"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2055",
+        "protein": "43,5",
+        "fat": "136,6",
+        "carbs": "157,5"
+      }
+    }
   },
   {
     "id": "prod_6juu7nbmt",
@@ -8146,7 +9416,24 @@
       "TAVUK",
       "MISIR",
       "HAVUÇ"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "485",
+        "protein": "52,5",
+        "fat": "16,9",
+        "carbs": "33,8"
+      }
+    }
   },
   {
     "id": "prod_z4fh41awe",
@@ -8168,7 +9455,27 @@
       "Kroton Ekmek",
       "Kurutulmuş Domates",
       "Kaşar peynir ve Çeri Domates ve Sezar Sos"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1145",
+        "protein": "55,2",
+        "fat": "85,9",
+        "carbs": "39,8"
+      }
+    }
   },
   {
     "id": "prod_60mvagmm9",
@@ -8190,7 +9497,25 @@
       "Mexican Sos",
       "Mexican Fasulye",
       "Renkli Biberler Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1153",
+        "protein": "64,9",
+        "fat": "53,8",
+        "carbs": "102"
+      }
+    }
   },
   {
     "id": "prod_pupudi6ua",
@@ -8213,7 +9538,25 @@
       "Mısır",
       "Barbekü Sos",
       "Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1237",
+        "protein": "64,3",
+        "fat": "50,2",
+        "carbs": "131,4"
+      }
+    }
   },
   {
     "id": "prod_puiyekt75",
@@ -8234,7 +9577,21 @@
       "Dağ Kekiği",
       "Krema",
       "Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1631",
+        "protein": "67,4",
+        "fat": "110,2",
+        "carbs": "89,4"
+      }
+    }
   },
   {
     "id": "prod_lgcsoplcx",
@@ -8255,7 +9612,22 @@
       "Mantar",
       "Fesleğen",
       "Krema. Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9,
+      11
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1886",
+        "protein": "68,5",
+        "fat": "139,2",
+        "carbs": "85,4"
+      }
+    }
   },
   {
     "id": "prod_qfjz0up4d",
@@ -8270,7 +9642,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "karbonhidrat değeri( 97,7 g)\n\n"
+    "longDescription": "karbonhidrat değeri( 97,7 g)\n\n",
+    "allergenIds": [
+      4,
+      6,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1202",
+        "protein": "62,4",
+        "fat": "70,4",
+        "carbs": "81,6"
+      }
+    }
   },
   {
     "id": "prod_kq54jzcmp",
@@ -8291,7 +9678,22 @@
       "Mantar",
       "Köri Baharatı",
       "Krema Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1664",
+        "protein": "69,2",
+        "fat": "112,1",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_iezcbm8xi",
@@ -8312,7 +9714,21 @@
       "Mantar",
       "Krema",
       "Yanında Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1603",
+        "protein": "66,5",
+        "fat": "109,5",
+        "carbs": "83"
+      }
+    }
   },
   {
     "id": "prod_eoho6ps9s",
@@ -8332,7 +9748,23 @@
       "Izgara Köfte Yanında Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1138",
+        "protein": "44,6",
+        "fat": "55,8",
+        "carbs": "114,8"
+      }
+    }
   },
   {
     "id": "prod_0kkcp0ogk",
@@ -10188,6 +11620,25 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1277",
+        "protein": "41,8",
+        "fat": "86",
+        "carbs": "86,9"
+      }
     }
   },
   {
@@ -10203,7 +11654,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle karbonhidrat değeri( 131,77 g)\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle karbonhidrat değeri( 131,77 g)\n",
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1424",
+        "protein": "74,8",
+        "fat": "67,3",
+        "carbs": "133,1"
+      }
+    }
   },
   {
     "id": "prod_f54uhz920",
@@ -10218,7 +11684,24 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle karbonhidrat değeri( 130,08 g)\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle karbonhidrat değeri( 130,08 g)\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1694",
+        "protein": "87,5",
+        "fat": "95,4",
+        "carbs": "122,4"
+      }
+    }
   },
   {
     "id": "prod_ruet6tsq2",
@@ -10233,7 +11716,23 @@
       "vegetarian": true,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır ve Zeytin\n\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır ve Zeytin\n\n",
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1455",
+        "protein": "74,5",
+        "fat": "68",
+        "carbs": "139,1"
+      }
+    }
   },
   {
     "id": "prod_j7yg78zpf",
@@ -10248,7 +11747,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır, Zeytin, Sucuk, Sosis ve Salam İle karbonhidrat değeri( 197,7 g)\n\n"
+    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır, Zeytin, Sucuk, Sosis ve Salam İle karbonhidrat değeri( 197,7 g)\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1930",
+        "protein": "97,4",
+        "fat": "110,6",
+        "carbs": "140"
+      }
+    }
   },
   {
     "id": "prod_s30izmxvs",
@@ -10263,7 +11780,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Piliç Bonfile, Mantar, Köri Baharatı, Krema Yanında Mevsim Yeşilliği ve Pilav\n\n"
+    "longDescription": "Piliç Bonfile, Mantar, Köri Baharatı, Krema Yanında Mevsim Yeşilliği ve Pilav\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1664",
+        "protein": "69,2",
+        "fat": "112,1",
+        "carbs": "93,9"
+      }
+    }
   },
   {
     "id": "prod_76smiyvde",
@@ -10278,7 +11810,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Piliç Bonfile, Mantar, Renkli Biberler, Mısır, Barbekü Sos, Yanında Mevsim Yeşilliği ve Pilav\n\n"
+    "longDescription": "Piliç Bonfile, Mantar, Renkli Biberler, Mısır, Barbekü Sos, Yanında Mevsim Yeşilliği ve Pilav\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1237",
+        "protein": "64,3",
+        "fat": "50,2",
+        "carbs": "131,4"
+      }
+    }
   },
   {
     "id": "prod_3m1nvjpsu",
@@ -10293,7 +11843,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Piliç Bonfile, Mantar, Fesleğen, Krema. Yanında Mevsim Yeşilliği ve Pilav\n\n"
+    "longDescription": "Piliç Bonfile, Mantar, Fesleğen, Krema. Yanında Mevsim Yeşilliği ve Pilav\n\n",
+    "allergenIds": [
+      4,
+      9,
+      11
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1886",
+        "protein": "68,5",
+        "fat": "139,2",
+        "carbs": "85,4"
+      }
+    }
   },
   {
     "id": "prod_wwygai4x8",
@@ -10308,7 +11873,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Piliç Bonfile, Mantar, Mexican Sos, Mexican Fasulye, Renkli Biberler Yanında Mevsim Yeşilliği ve Pilav\n\n"
+    "longDescription": "Piliç Bonfile, Mantar, Mexican Sos, Mexican Fasulye, Renkli Biberler Yanında Mevsim Yeşilliği ve Pilav\n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1153",
+        "protein": "64,9",
+        "fat": "53,8",
+        "carbs": "102"
+      }
+    }
   },
   {
     "id": "prod_zjfvqhiqr",
@@ -10323,7 +11906,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Piliç Bonfile, Dağ Kekiği, Krema, Yanında Mevsim Yeşilliği ve Pilav\n\n"
+    "longDescription": "Piliç Bonfile, Dağ Kekiği, Krema, Yanında Mevsim Yeşilliği ve Pilav\n\n",
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1631",
+        "protein": "67,4",
+        "fat": "110,2",
+        "carbs": "89,4"
+      }
+    }
   },
   {
     "id": "prod_1jgfppk09",
@@ -10338,7 +11935,21 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Piliç Bonfile, Mantar, Krema, Yanında Mevsim Yeşilliği ve Pilav\n\n"
+    "longDescription": "Piliç Bonfile, Mantar, Krema, Yanında Mevsim Yeşilliği ve Pilav\n\n",
+    "allergenIds": [
+      4,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1603",
+        "protein": "66,5",
+        "fat": "109,5",
+        "carbs": "83"
+      }
+    }
   },
   {
     "id": "prod_crk6agsbe",
@@ -10352,6 +11963,21 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      4,
+      6,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1202",
+        "protein": "62,4",
+        "fat": "70,4",
+        "carbs": "81,6"
+      }
     }
   },
   {
@@ -10372,7 +11998,23 @@
       "Izgara Köfte Yanında Köz Domates",
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1138",
+        "protein": "44,6",
+        "fat": "55,8",
+        "carbs": "114,8"
+      }
+    }
   },
   {
     "id": "prod_6vzh2qix2",
@@ -10783,7 +12425,24 @@
     "ingredients": [
       "Domates Sos",
       "Taze fesleğen ve Kaşar peynir"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "11565",
+        "protein": "37,6",
+        "fat": "44,3",
+        "carbs": "152,5"
+      }
+    }
   },
   {
     "id": "prod_2s4yswnsg",
@@ -10823,7 +12482,25 @@
       "Krema",
       "Mantar",
       "Piliç Bonfile ve Kaşar"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2158",
+        "protein": "77,8",
+        "fat": "127,4",
+        "carbs": "175,9"
+      }
+    }
   },
   {
     "id": "prod_ax15faor5",
@@ -10844,7 +12521,26 @@
       "Mantar",
       "Krema",
       "Fesleğen ve Kaşar"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      9,
+      11,
+      12
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "2220",
+        "protein": "74,6",
+        "fat": "140,1",
+        "carbs": "158,8"
+      }
+    }
   },
   {
     "id": "prod_gvk1uvnw6",
@@ -10867,7 +12563,27 @@
       "Kurutulmuş Domates",
       "Kaşar Peynir",
       "Çeri Domates ve Sezar Sos"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1145",
+        "protein": "55,2",
+        "fat": "85,9",
+        "carbs": "39,8"
+      }
+    }
   },
   {
     "id": "prod_n0phf38du",
