@@ -4354,7 +4354,25 @@
       "Nugget",
       "Sosis",
       "Sucuk"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1897",
+        "protein": "41,8",
+        "fat": "151,8",
+        "carbs": "95,9"
+      }
+    }
   },
   {
     "id": "prod_sk8bkmrc4",
@@ -4372,7 +4390,23 @@
     "longDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates İle ( KARBONHİDRAT DEĞERİ 93,23 )",
     "ingredients": [
       "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1685",
+        "protein": "64,1",
+        "fat": "129,8",
+        "carbs": "73,1"
+      }
+    }
   },
   {
     "id": "prod_6qm1f2ry7",
@@ -4387,7 +4421,20 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Parmak Patates ile (KARBONHİDRAT DEĞERİ 53 )"
+    "longDescription": "Parmak Patates ile (KARBONHİDRAT DEĞERİ 53 )",
+    "allergenIds": [
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "596",
+        "protein": "4",
+        "fat": "50,2",
+        "carbs": "35"
+      }
+    }
   },
   {
     "id": "prod_mjf631fpq",
@@ -7312,7 +7359,26 @@
       "Patates Tava",
       "Sucuk",
       "Simit"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      8,
+      11,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1889",
+        "protein": "40,1",
+        "fat": "122",
+        "carbs": "171,1"
+      }
+    }
   },
   {
     "id": "prod_9euczdltu",
@@ -8100,7 +8166,20 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Parmak Patates ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 53)\n\n"
+    "longDescription": "Parmak Patates ile Servis Edilir. (KARBONHİDRAT DEĞERİ: 53)\n\n",
+    "allergenIds": [
+      8
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "596",
+        "protein": "4",
+        "fat": "50,2",
+        "carbs": "35"
+      }
+    }
   },
   {
     "id": "prod_7fnn0mhhw",
@@ -8115,7 +8194,23 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "Cajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates İle Servis Edilir\n\n"
+    "longDescription": "Cajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates İle Servis Edilir\n\n",
+    "allergenIds": [
+      1,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1685",
+        "protein": "64,1",
+        "fat": "129,8",
+        "carbs": "73,1"
+      }
+    }
   },
   {
     "id": "prod_duk42d4fn",
@@ -8213,7 +8308,25 @@
       "NUGGET",
       "SOSİS",
       "SUCUK"
-    ]
+    ],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1897",
+        "protein": "41,8",
+        "fat": "151,8",
+        "carbs": "95,9"
+      }
+    }
   },
   {
     "id": "prod_np8bcnfyh",
@@ -9407,6 +9520,18 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "234",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "58,2",
+        "salt": "0,02"
+      }
     }
   },
   {
@@ -9421,6 +9546,18 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "234",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "58,2",
+        "salt": "0,02"
+      }
     }
   },
   {
@@ -9435,6 +9572,18 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "232",
+        "protein": "0,3",
+        "fat": "0,1",
+        "carbs": "57,7",
+        "salt": "0,02"
+      }
     }
   },
   {
@@ -9504,6 +9653,18 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "29,2",
+        "protein": "0",
+        "fat": "0",
+        "carbs": "7,8",
+        "salt": "0"
+      }
     }
   },
   {
@@ -9545,6 +9706,18 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "42,1",
+        "protein": "0,4",
+        "fat": "0,1",
+        "carbs": "11,6",
+        "salt": "0"
+      }
     }
   },
   {
@@ -10175,6 +10348,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "3",
+        "protein": "0,2",
+        "fat": "0",
+        "carbs": "0,5",
+        "salt": "0",
+        "caffeine": "120"
+      }
     }
   },
   {
@@ -10535,6 +10721,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "144,4",
+        "protein": "6,8",
+        "fat": "6,3",
+        "carbs": "14,1",
+        "salt": "0,22",
+        "caffeine": "132"
+      }
     }
   },
   {
@@ -17036,6 +17238,22 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      6,
+      7
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "144,4",
+        "protein": "6,8",
+        "fat": "6,3",
+        "carbs": "14,1",
+        "salt": "0,22",
+        "caffeine": "132"
+      }
     }
   },
   {
