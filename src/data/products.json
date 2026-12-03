@@ -11534,6 +11534,19 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "5",
+        "protein": "0,2",
+        "fat": "0,1",
+        "carbs": "0,8",
+        "salt": "0,01",
+        "caffeine": "130"
+      }
     }
   },
   {
@@ -11605,6 +11618,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      4
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "230,6",
+        "protein": "8,2",
+        "fat": "11,5",
+        "carbs": "22,7",
+        "salt": "0,28"
+      }
     }
   },
   {
@@ -11619,6 +11646,20 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "allergenIds": [
+      4
+    ],
+    "nutrition": {
+      "isFood": false,
+      "isDrink": true,
+      "drink": {
+        "energy": "231,3",
+        "protein": "8,3",
+        "fat": "11,6",
+        "carbs": "22,6",
+        "salt": "0,28"
+      }
     }
   },
   {
@@ -17521,7 +17562,22 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "İsteğe bağlı ketçap & mayonez servis edilir."
+    "longDescription": "İsteğe bağlı ketçap & mayonez servis edilir.",
+    "allergenIds": [
+      1,
+      8,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "861",
+        "protein": "12,5",
+        "fat": "51,4",
+        "carbs": "89"
+      }
+    }
   },
   {
     "id": "prod_zazpvyspk",
@@ -17536,7 +17592,25 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "İsteğe bağlı ketçap & mayonez ile servis edilir."
+    "longDescription": "İsteğe bağlı ketçap & mayonez ile servis edilir.",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1041",
+        "protein": "19,7",
+        "fat": "67,6",
+        "carbs": "90,8"
+      }
+    }
   },
   {
     "id": "prod_yjvy2tbuh",
@@ -17556,7 +17630,25 @@
       "marul",
       "domates ve ayran"
     ],
-    "longDescription": ""
+    "longDescription": "",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "664",
+        "protein": "44,4",
+        "fat": "23,9",
+        "carbs": "66,4"
+      }
+    }
   },
   {
     "id": "prod_owtfsmwg2",
