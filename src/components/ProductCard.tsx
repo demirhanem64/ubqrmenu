@@ -2,12 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import type { Product } from '../types';
 import { ALLERGEN_MAP, AllergenIcon, getProductAllergenIds } from '../constants/allergens';
-import {
-  NutrientIcon,
-  getDrinkNutrientItems,
-  getFoodNutrientItems,
-  type NutrientItemDisplay,
-} from '../constants/nutrition';
+import { NutrientIcon, getNutrientItems } from '../constants/nutrition';
 import './ProductCard.css';
 
 interface ProductCardProps {
@@ -16,34 +11,9 @@ interface ProductCardProps {
   onAllergenClick?: (ids: number[]) => void;
 }
 
-const renderCompactNutritionRow = (items: NutrientItemDisplay[], groupLabel?: string) => (
-  <div className="card-nutrition-group">
-    {groupLabel && <span className="card-nutrition-group-tag">{groupLabel}</span>}
-    <div className="card-nutrition-list">
-      {items.map((item) => (
-        <span
-          key={item.meta.key}
-          className="card-nutrition-chip"
-          style={{ color: item.meta.color, backgroundColor: item.meta.bgColor }}
-          title={`${item.meta.label}: ${item.value}`}
-        >
-          <NutrientIcon type={item.meta.key} size={10} />
-          <span className="card-nutrition-val">
-            {item.meta.key === 'calories' || item.meta.key === 'energy'
-              ? item.value
-              : item.compactValue}
-          </span>
-        </span>
-      ))}
-    </div>
-  </div>
-);
-
 const ProductCard: React.FC<ProductCardProps> = ({ product, onClick, onAllergenClick }) => {
   const allergenIds = getProductAllergenIds(product);
-  const foodNutrients = getFoodNutrientItems(product.nutrition);
-  const drinkNutrients = getDrinkNutrientItems(product.nutrition);
-  const hasBothNutrition = foodNutrients.length > 0 && drinkNutrients.length > 0;
+  const nutrients = getNutrientItems(product.nutrition);
 
   return (
     <motion.div
@@ -63,12 +33,23 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick, onAllergenC
           <p className="product-desc text-muted">{product.shortDescription}</p>
         )}
 
-        {(foodNutrients.length > 0 || drinkNutrients.length > 0) && (
+        {nutrients.length > 0 && (
           <div className="card-nutrition-wrap">
-            {foodNutrients.length > 0 &&
-              renderCompactNutritionRow(foodNutrients, hasBothNutrition ? 'Yiyecek' : undefined)}
-            {drinkNutrients.length > 0 &&
-              renderCompactNutritionRow(drinkNutrients, hasBothNutrition ? 'İçecek' : undefined)}
+            <div className="card-nutrition-list">
+              {nutrients.map((item) => (
+                <span
+                  key={item.meta.key}
+                  className="card-nutrition-chip"
+                  style={{ color: item.meta.color, backgroundColor: item.meta.bgColor }}
+                  title={`${item.meta.label}: ${item.value}`}
+                >
+                  <NutrientIcon type={item.meta.key} size={10} />
+                  <span className="card-nutrition-val">
+                    {item.meta.key === 'calories' ? item.value : item.compactValue}
+                  </span>
+                </span>
+              ))}
+            </div>
           </div>
         )}
 

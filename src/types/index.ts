@@ -22,27 +22,18 @@ export interface Category {
   imageUrl?: string;
 }
 
-export interface FoodNutrition {
+export interface ProductNutrition {
   calories?: string; // Kalori (kcal)
-  protein?: string;  // Protein (g)
-  fat?: string;      // Yağ (g)
-  carbs?: string;    // Karbonhidrat (g)
-}
-
-export interface DrinkNutrition {
-  energy?: string;   // Enerji (kcal)
   protein?: string;  // Protein (g)
   fat?: string;      // Yağ (g)
   carbs?: string;    // Karbonhidrat (g)
   caffeine?: string; // Kafein (mg)
   salt?: string;     // Tuz (g)
-}
-
-export interface ProductNutrition {
+  // Legacy fallback fields (for backwards compatibility if ever encountered)
   isFood?: boolean;
   isDrink?: boolean;
-  food?: FoodNutrition;
-  drink?: DrinkNutrition;
+  food?: { calories?: string; protein?: string; fat?: string; carbs?: string };
+  drink?: { energy?: string; protein?: string; fat?: string; carbs?: string; caffeine?: string; salt?: string };
 }
 
 export interface Product {

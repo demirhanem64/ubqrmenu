@@ -1,9 +1,8 @@
 import React from 'react';
-import type { DrinkNutrition, FoodNutrition, ProductNutrition } from '../types';
+import type { ProductNutrition } from '../types';
 
 export type NutrientKey =
   | 'calories'
-  | 'energy'
   | 'protein'
   | 'fat'
   | 'carbs'
@@ -19,15 +18,8 @@ export interface NutrientMeta {
   bgColor: string;
 }
 
-export const FOOD_NUTRIENTS: NutrientMeta[] = [
+export const NUTRIENTS: NutrientMeta[] = [
   { key: 'calories', label: 'Kalori', shortLabel: 'Kal', unit: 'kcal', color: '#ea580c', bgColor: '#fff7ed' },
-  { key: 'protein', label: 'Protein', shortLabel: 'Pro', unit: 'g', color: '#dc2626', bgColor: '#fef2f2' },
-  { key: 'fat', label: 'Yağ', shortLabel: 'Yağ', unit: 'g', color: '#ca8a04', bgColor: '#fefce8' },
-  { key: 'carbs', label: 'Karbonhidrat', shortLabel: 'Karb', unit: 'g', color: '#9333ea', bgColor: '#faf5ff' },
-];
-
-export const DRINK_NUTRIENTS: NutrientMeta[] = [
-  { key: 'energy', label: 'Enerji', shortLabel: 'Enr', unit: 'kcal', color: '#ea580c', bgColor: '#fff7ed' },
   { key: 'protein', label: 'Protein', shortLabel: 'Pro', unit: 'g', color: '#dc2626', bgColor: '#fef2f2' },
   { key: 'fat', label: 'Yağ', shortLabel: 'Yağ', unit: 'g', color: '#ca8a04', bgColor: '#fefce8' },
   { key: 'carbs', label: 'Karbonhidrat', shortLabel: 'Karb', unit: 'g', color: '#9333ea', bgColor: '#faf5ff' },
@@ -54,8 +46,7 @@ export const NutrientIcon: React.FC<{ type: NutrientKey; size?: number; classNam
   };
 
   switch (type) {
-    case 'calories':
-    case 'energy': // Flame
+    case 'calories': // Flame
       return (
         <svg {...props}>
           <path
@@ -65,7 +56,7 @@ export const NutrientIcon: React.FC<{ type: NutrientKey; size?: number; classNam
           />
         </svg>
       );
-    case 'protein': // Dumbbell / Strength
+    case 'protein': // Dumbbell
       return (
         <svg {...props}>
           <path d="M6.5 6.5v11" />
@@ -122,7 +113,6 @@ export const formatNutrientValue = (value: string | undefined, unit: string): st
   if (!value) return '';
   const trimmed = value.trim();
   if (!trimmed) return '';
-  // Purely numeric (allows comma or dot decimals and spaces): append default unit
   if (/^[\d.,\s]+$/.test(trimmed)) {
     return `${trimmed} ${unit}`;
   }
@@ -145,12 +135,34 @@ export interface NutrientItemDisplay {
   compactValue: string;
 }
 
-export const getFoodNutrientItems = (nutrition?: ProductNutrition): NutrientItemDisplay[] => {
-  if (!nutrition?.isFood || !nutrition.food) return [];
-  const f: FoodNutrition = nutrition.food;
-  return FOOD_NUTRIENTS.reduce<NutrientItemDisplay[]>((acc, meta) => {
-    const raw = f[meta.key as keyof FoodNutrition];
-    if (raw && raw.trim()) {
+const pickFirstNonEmpty = (...vals: Array<string | undefined>): string | undefined => {
+  for (const v of vals) {
+    if (typeof v === 'string' && v.trim() !== '') return v.trim();
+  }
+  return undefined;
+};
+
+export const extractUnifiedNutrition = (nutrition?: ProductNutrition): Record<NutrientKey, string> => {
+  const n = nutrition || {};
+  const f = n.food || {};
+  const d = n.drink || {};
+
+  return {
+    calories: pickFirstNonEmpty(n.calories, f.calories, d.energy) || '',
+    protein: pickFirstNonEmpty(n.protein, f.protein, d.protein) || '',
+    fat: pickFirstNonEmpty(n.fat, f.fat, d.fat) || '',
+    carbs: pickFirstNonEmpty(n.carbs, f.carbs, d.carbs) || '',
+    caffeine: pickFirstNonEmpty(n.caffeine, d.caffeine) || '',
+    salt: pickFirstNonEmpty(n.salt, d.salt) || '',
+  };
+};
+
+export const getNutrientItems = (nutrition?: ProductNutrition): NutrientItemDisplay[] => {
+  if (!nutrition) return [];
+  const unified = extractUnifiedNutrition(nutrition);
+  return NUTRIENTS.reduce<NutrientItemDisplay[]>((acc, meta) => {
+    const raw = unified[meta.key];
+    if (raw) {
       acc.push({
         meta,
         value: formatNutrientValue(raw, meta.unit),
@@ -159,68 +171,17 @@ export const getFoodNutrientItems = (nutrition?: ProductNutrition): NutrientItem
     }
     return acc;
   }, []);
-};
-
-export const getDrinkNutrientItems = (nutrition?: ProductNutrition): NutrientItemDisplay[] => {
-  if (!nutrition?.isDrink || !nutrition.drink) return [];
-  const d: DrinkNutrition = nutrition.drink;
-  return DRINK_NUTRIENTS.reduce<NutrientItemDisplay[]>((acc, meta) => {
-    const raw = d[meta.key as keyof DrinkNutrition];
-    if (raw && raw.trim()) {
-      acc.push({
-        meta,
-        value: formatNutrientValue(raw, meta.unit),
-        compactValue: formatCompactNutrientValue(raw, meta.unit),
-      });
-    }
-    return acc;
-  }, []);
-};
-
-export const guessDefaultNutritionTypes = (categoryName?: string): { isFood: boolean; isDrink: boolean } => {
-  if (!categoryName) return { isFood: true, isDrink: false };
-  const lower = categoryName.toLocaleLowerCase('tr-TR');
-  const drinkKeywords = [
-    'içecek',
-    'çay',
-    'kahve',
-    'limonata',
-    'vitamin',
-    'milkshake',
-    'frozen',
-    'smoothie',
-    'espresso',
-    'salep',
-    'sıcak çikolata',
-    'kokteyl',
-  ];
-  const isDrinkCat = drinkKeywords.some((k) => lower.includes(k));
-  return isDrinkCat ? { isFood: false, isDrink: true } : { isFood: true, isDrink: false };
 };
 
 export const cleanNutrition = (nutrition?: ProductNutrition): ProductNutrition | undefined => {
   if (!nutrition) return undefined;
-
-  const cleanObj = <T extends Record<string, string | undefined>>(obj?: T): Partial<T> | undefined => {
-    if (!obj) return undefined;
-    const out: Record<string, string> = {};
-    for (const [k, v] of Object.entries(obj)) {
-      if (typeof v === 'string' && v.trim() !== '') {
-        out[k] = v.trim();
-      }
+  const unified = extractUnifiedNutrition(nutrition);
+  const out: ProductNutrition = {};
+  for (const meta of NUTRIENTS) {
+    const val = unified[meta.key];
+    if (val) {
+      out[meta.key] = val;
     }
-    return Object.keys(out).length > 0 ? (out as Partial<T>) : undefined;
-  };
-
-  const food = nutrition.isFood ? (cleanObj(nutrition.food as Record<string, string | undefined>) as FoodNutrition | undefined) : undefined;
-  const drink = nutrition.isDrink ? (cleanObj(nutrition.drink as Record<string, string | undefined>) as DrinkNutrition | undefined) : undefined;
-
-  if (!food && !drink) return undefined;
-
-  return {
-    isFood: Boolean(food),
-    isDrink: Boolean(drink),
-    ...(food ? { food } : {}),
-    ...(drink ? { drink } : {}),
-  };
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
 };

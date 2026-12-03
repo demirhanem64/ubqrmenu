@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import type { Business, Product, Category, Settings, FoodNutrition, DrinkNutrition } from '../types';
+import type { Business, Product, Category, Settings } from '../types';
 import { getBusinesses, saveDataLocally } from '../services/dataService';
 import BusinessCard from '../components/BusinessCard';
 import QuickNutritionTable from '../components/QuickNutritionTable';
 import { ALLERGENS, AllergenIcon, getProductAllergenIds } from '../constants/allergens';
 import {
-  FOOD_NUTRIENTS,
-  DRINK_NUTRIENTS,
+  NUTRIENTS,
   NutrientIcon,
   cleanNutrition,
-  getFoodNutrientItems,
-  getDrinkNutrientItems,
-  guessDefaultNutritionTypes,
+  extractUnifiedNutrition,
+  getNutrientItems,
 } from '../constants/nutrition';
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
@@ -111,25 +109,10 @@ const TestPage: React.FC = () => {
   };
 
   const openEditProduct = (product: Product) => {
-    const cat = allCategories.find((c) => c.id === product.categoryId);
-    const existingNut = product.nutrition;
-    const guessed = guessDefaultNutritionTypes(cat?.name);
     setEditingProduct({
       ...product,
       allergenIds: getProductAllergenIds(product),
-      nutrition: existingNut && (existingNut.isFood || existingNut.isDrink)
-        ? {
-            isFood: !!existingNut.isFood,
-            isDrink: !!existingNut.isDrink,
-            food: { ...(existingNut.food || {}) },
-            drink: { ...(existingNut.drink || {}) },
-          }
-        : {
-            isFood: guessed.isFood,
-            isDrink: guessed.isDrink,
-            food: {},
-            drink: {},
-          },
+      nutrition: { ...extractUnifiedNutrition(product.nutrition) },
     });
     setSaveMessage('');
   };
@@ -454,8 +437,6 @@ const TestPage: React.FC = () => {
   };
 
   const addNewProduct = (categoryId: string) => {
-    const cat = allCategories.find((c) => c.id === categoryId);
-    const guessed = guessDefaultNutritionTypes(cat?.name);
     setEditingProduct({
       id: `prod_${generateId()}`,
       businessId: selectedBusinessId || '',
@@ -465,12 +446,7 @@ const TestPage: React.FC = () => {
       imageUrl: '/assets/placeholder.jpg',
       shortDescription: '',
       allergenIds: [],
-      nutrition: {
-        isFood: guessed.isFood,
-        isDrink: guessed.isDrink,
-        food: {},
-        drink: {},
-      },
+      nutrition: {},
       badges: { vegan: false, vegetarian: false, glutenFree: false }
     });
     setSaveMessage('');
@@ -995,109 +971,33 @@ const TestPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Gıda & İçecek Besin Değerleri */}
+          {/* Besin Değerleri (Tek Tip: Kalori, Protein, Yağ, Karbonhidrat, Kafein, Tuz) */}
           <div style={{ marginTop: 'var(--space-md)', padding: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-              <label style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1e293b' }}>
-                🥗 Besin Değerleri (Gıda ve/veya İçecek)
-              </label>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', fontWeight: 600, padding: '4px 10px', borderRadius: '8px', background: editingProduct.nutrition?.isFood ? '#fff7ed' : '#fff', border: editingProduct.nutrition?.isFood ? '1.5px solid #fb923c' : '1px solid #cbd5e1', cursor: 'pointer' }}>
+            <label style={{ display: 'block', fontSize: '0.92rem', fontWeight: 700, color: '#1e293b', marginBottom: '10px' }}>
+              🥗 Besin Değerleri
+            </label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))', gap: '8px' }}>
+              {NUTRIENTS.map((m) => (
+                <div key={`modal-nut-${m.key}`}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', fontWeight: 600, color: m.color, marginBottom: '3px' }}>
+                    <NutrientIcon type={m.key} size={13} />
+                    {m.label} ({m.unit})
+                  </label>
                   <input
-                    type="checkbox"
-                    checked={!!editingProduct.nutrition?.isFood}
+                    type="text"
+                    placeholder={m.unit}
+                    value={(editingProduct.nutrition?.[m.key] as string) || ''}
                     onChange={(e) =>
                       handleProductChange('nutrition', {
                         ...(editingProduct.nutrition || {}),
-                        isFood: e.target.checked,
+                        [m.key]: e.target.value,
                       })
                     }
+                    style={{ width: '100%', padding: '7px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
                   />
-                  🍽️ Gıda
-                </label>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', fontWeight: 600, padding: '4px 10px', borderRadius: '8px', background: editingProduct.nutrition?.isDrink ? '#eff6ff' : '#fff', border: editingProduct.nutrition?.isDrink ? '1.5px solid #60a5fa' : '1px solid #cbd5e1', cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={!!editingProduct.nutrition?.isDrink}
-                    onChange={(e) =>
-                      handleProductChange('nutrition', {
-                        ...(editingProduct.nutrition || {}),
-                        isDrink: e.target.checked,
-                      })
-                    }
-                  />
-                  🥤 İçecek
-                </label>
-              </div>
+                </div>
+              ))}
             </div>
-
-            {editingProduct.nutrition?.isFood && (
-              <div style={{ marginBottom: editingProduct.nutrition?.isDrink ? '12px' : 0 }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#c2410c', marginBottom: '6px' }}>
-                  🍽️ Gıda Değerleri
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))', gap: '8px' }}>
-                  {FOOD_NUTRIENTS.map((m) => (
-                    <div key={`modal-food-${m.key}`}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', fontWeight: 600, color: m.color, marginBottom: '3px' }}>
-                        <NutrientIcon type={m.key} size={13} />
-                        {m.label} ({m.unit})
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={`Örn: 250`}
-                        value={(editingProduct.nutrition?.food?.[m.key as keyof FoodNutrition] as string) || ''}
-                        onChange={(e) =>
-                          handleProductChange('nutrition', {
-                            ...(editingProduct.nutrition || {}),
-                            isFood: true,
-                            food: {
-                              ...(editingProduct.nutrition?.food || {}),
-                              [m.key]: e.target.value,
-                            },
-                          })
-                        }
-                        style={{ width: '100%', padding: '7px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {editingProduct.nutrition?.isDrink && (
-              <div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1d4ed8', marginBottom: '6px' }}>
-                  🥤 İçecek Değerleri
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))', gap: '8px' }}>
-                  {DRINK_NUTRIENTS.map((m) => (
-                    <div key={`modal-drink-${m.key}`}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', fontWeight: 600, color: m.color, marginBottom: '3px' }}>
-                        <NutrientIcon type={m.key} size={13} />
-                        {m.label} ({m.unit})
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={m.unit}
-                        value={(editingProduct.nutrition?.drink?.[m.key as keyof DrinkNutrition] as string) || ''}
-                        onChange={(e) =>
-                          handleProductChange('nutrition', {
-                            ...(editingProduct.nutrition || {}),
-                            isDrink: true,
-                            drink: {
-                              ...(editingProduct.nutrition?.drink || {}),
-                              [m.key]: e.target.value,
-                            },
-                          })
-                        }
-                        style={{ width: '100%', padding: '7px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           <div style={{ marginTop: 'var(--space-sm)' }}>
@@ -1211,8 +1111,7 @@ const TestPage: React.FC = () => {
                 const isPriceDirty = Number(currentInputPrice) !== p.price;
                 const statusMsg = quickSaveStatus[p.id];
                 const cardAllergens = getProductAllergenIds(p);
-                const cardFoodNut = getFoodNutrientItems(p.nutrition);
-                const cardDrinkNut = getDrinkNutrientItems(p.nutrition);
+                const cardNutrients = getNutrientItems(p.nutrition);
 
                 return (
                   <div
@@ -1279,11 +1178,11 @@ const TestPage: React.FC = () => {
                           </p>
                         )}
 
-                        {(cardFoodNut.length > 0 || cardDrinkNut.length > 0) && (
+                        {cardNutrients.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px', marginTop: '5px' }}>
-                            {[...cardFoodNut, ...cardDrinkNut].map((item, idx) => (
+                            {cardNutrients.map((item) => (
                               <span
-                                key={`${item.meta.key}-${idx}`}
+                                key={item.meta.key}
                                 title={`${item.meta.label}: ${item.value}`}
                                 style={{
                                   display: 'inline-flex',

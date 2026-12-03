@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import type { Category, DrinkNutrition, FoodNutrition, Product, ProductNutrition } from '../types';
+import type { Category, Product, ProductNutrition } from '../types';
 import { ALLERGENS, AllergenIcon, getProductAllergenIds } from '../constants/allergens';
 import {
-  DRINK_NUTRIENTS,
-  FOOD_NUTRIENTS,
+  NUTRIENTS,
   NutrientIcon,
   cleanNutrition,
-  guessDefaultNutritionTypes,
+  extractUnifiedNutrition,
 } from '../constants/nutrition';
 
 interface QuickNutritionTableProps {
@@ -20,22 +19,8 @@ interface QuickNutritionTableProps {
   onEditCategory: (category: Category) => void;
 }
 
-const getInitialNutrition = (product: Product, categoryName: string): ProductNutrition => {
-  if (product.nutrition && (product.nutrition.isFood || product.nutrition.isDrink)) {
-    return {
-      isFood: !!product.nutrition.isFood,
-      isDrink: !!product.nutrition.isDrink,
-      food: { ...(product.nutrition.food || {}) },
-      drink: { ...(product.nutrition.drink || {}) },
-    };
-  }
-  const guessed = guessDefaultNutritionTypes(categoryName);
-  return {
-    isFood: guessed.isFood,
-    isDrink: guessed.isDrink,
-    food: {},
-    drink: {},
-  };
+const getInitialNutrition = (product: Product): ProductNutrition => {
+  return { ...extractUnifiedNutrition(product.nutrition) };
 };
 
 const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
@@ -54,21 +39,21 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
   const [rowStatus, setRowStatus] = useState<Record<string, string>>({});
   const [isBulkSaving, setIsBulkSaving] = useState(false);
 
-  const getWorkingProduct = (product: Product, categoryName: string): Product => {
+  const getWorkingProduct = (product: Product): Product => {
     if (drafts[product.id]) return drafts[product.id];
     return {
       ...product,
       allergenIds: getProductAllergenIds(product),
-      nutrition: getInitialNutrition(product, categoryName),
+      nutrition: getInitialNutrition(product),
     };
   };
 
-  const updateDraft = (product: Product, categoryName: string, updater: (cur: Product) => Product) => {
+  const updateDraft = (product: Product, updater: (cur: Product) => Product) => {
     setDrafts((prev) => {
       const current = prev[product.id] || {
         ...product,
         allergenIds: getProductAllergenIds(product),
-        nutrition: getInitialNutrition(product, categoryName),
+        nutrition: getInitialNutrition(product),
       };
       return {
         ...prev,
@@ -89,7 +74,6 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
     } else {
       delete out.nutrition;
     }
-    // Clear legacy text allergens when structured IDs are managed
     if (out.allergens && out.allergens.length > 0) {
       delete out.allergens;
     }
@@ -107,8 +91,8 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
     }, 2400);
   };
 
-  const handleRowSave = async (product: Product, categoryName: string) => {
-    const working = prepareForSave(getWorkingProduct(product, categoryName));
+  const handleRowSave = async (product: Product) => {
+    const working = prepareForSave(getWorkingProduct(product));
     const ok = await onSaveSingle(working);
     if (ok) {
       setDrafts((prev) => {
@@ -122,8 +106,8 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
     }
   };
 
-  const handleRowSyncAll = async (product: Product, categoryName: string) => {
-    const working = prepareForSave(getWorkingProduct(product, categoryName));
+  const handleRowSyncAll = async (product: Product) => {
+    const working = prepareForSave(getWorkingProduct(product));
     const count = await onSyncAllergenNutritionAll(working);
     if (count > 0) {
       setDrafts((prev) => {
@@ -329,10 +313,10 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {catProducts.map((p) => {
-                  const working = getWorkingProduct(p, c.name);
+                  const working = getWorkingProduct(p);
                   const isDirty = Boolean(drafts[p.id]);
                   const status = rowStatus[p.id];
-                  const nut = working.nutrition || getInitialNutrition(p, c.name);
+                  const nut = working.nutrition || getInitialNutrition(p);
                   const selectedAllergens = working.allergenIds || [];
 
                   return (
@@ -348,7 +332,7 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                             ? '2px solid var(--color-primary)'
                             : '1px solid #e5e7eb',
                         display: 'grid',
-                        gridTemplateColumns: 'minmax(185px, 1.1fr) minmax(350px, 2.2fr) minmax(290px, 1.5fr) 128px',
+                        gridTemplateColumns: 'minmax(185px, 1.1fr) minmax(390px, 2.3fr) minmax(290px, 1.5fr) 128px',
                         gap: '12px',
                         alignItems: 'center',
                       }}
@@ -400,10 +384,10 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                                 type="number"
                                 value={working.price}
                                 onChange={(e) =>
-                                  updateDraft(p, c.name, (cur) => ({ ...cur, price: Number(e.target.value) }))
+                                  updateDraft(p, (cur) => ({ ...cur, price: Number(e.target.value) }))
                                 }
                                 onKeyDown={(e) => {
-                                  if (e.key === 'Enter') handleRowSave(p, c.name);
+                                  if (e.key === 'Enter') handleRowSave(p);
                                 }}
                                 style={{
                                   width: '100%',
@@ -434,190 +418,62 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                         </div>
                       </div>
 
-                      {/* 2. Besin Değerleri (Gıda ve İçecek bağımsız/birlikte seçilebilir) */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateDraft(p, c.name, (cur) => ({
-                                ...cur,
-                                nutrition: {
-                                  ...(cur.nutrition || nut),
-                                  isFood: !(cur.nutrition || nut).isFood,
-                                },
-                              }))
-                            }
+                      {/* 2. Tek Tip Besin Değerleri (Kalori, Protein, Yağ, Karbonhidrat, Kafein, Tuz) */}
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: '6px' }}>
+                        {NUTRIENTS.map((m) => (
+                          <label
+                            key={m.key}
                             style={{
-                              padding: '3px 9px',
-                              borderRadius: '6px',
-                              fontSize: '0.74rem',
-                              fontWeight: 700,
-                              background: nut.isFood ? '#fff7ed' : '#f1f3f5',
-                              color: nut.isFood ? '#c2410c' : '#666',
-                              border: nut.isFood ? '1.5px solid #fb923c' : '1px solid #dee2e6',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '2px',
+                              minWidth: 0,
                             }}
                           >
-                            {nut.isFood ? '✓ ' : ''}🍽️ Gıda
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateDraft(p, c.name, (cur) => ({
-                                ...cur,
-                                nutrition: {
-                                  ...(cur.nutrition || nut),
-                                  isDrink: !(cur.nutrition || nut).isDrink,
-                                },
-                              }))
-                            }
-                            style={{
-                              padding: '3px 9px',
-                              borderRadius: '6px',
-                              fontSize: '0.74rem',
-                              fontWeight: 700,
-                              background: nut.isDrink ? '#eff6ff' : '#f1f3f5',
-                              color: nut.isDrink ? '#1d4ed8' : '#666',
-                              border: nut.isDrink ? '1.5px solid #60a5fa' : '1px solid #dee2e6',
-                            }}
-                          >
-                            {nut.isDrink ? '✓ ' : ''}🥤 İçecek
-                          </button>
-                          <span style={{ fontSize: '0.7rem', color: '#888' }}>
-                            (İkisi birden seçilebilir)
-                          </span>
-                        </div>
-
-                        {nut.isFood && (
-                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
-                            {nut.isDrink && (
-                              <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#c2410c', minWidth: '38px' }}>
-                                GIDA:
-                              </span>
-                            )}
-                            {FOOD_NUTRIENTS.map((m) => (
-                              <label
-                                key={`food-${m.key}`}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '2px',
-                                  flex: '1 1 70px',
-                                  maxWidth: '96px',
-                                }}
-                              >
-                                <span
-                                  style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '3px',
-                                    fontSize: '0.68rem',
-                                    fontWeight: 600,
-                                    color: m.color,
-                                  }}
-                                >
-                                  <NutrientIcon type={m.key} size={11} />
-                                  {m.label}
-                                </span>
-                                <input
-                                  type="text"
-                                  placeholder={m.unit}
-                                  value={(nut.food?.[m.key as keyof FoodNutrition] as string) || ''}
-                                  onChange={(e) =>
-                                    updateDraft(p, c.name, (cur) => ({
-                                      ...cur,
-                                      nutrition: {
-                                        ...(cur.nutrition || nut),
-                                        isFood: true,
-                                        food: {
-                                          ...((cur.nutrition || nut).food || {}),
-                                          [m.key]: e.target.value,
-                                        },
-                                      },
-                                    }))
-                                  }
-                                  onKeyDown={(e) => {
-                                    if (e.key === 'Enter') handleRowSave(p, c.name);
-                                  }}
-                                  style={{
-                                    width: '100%',
-                                    padding: '4px 6px',
-                                    borderRadius: '6px',
-                                    border: '1px solid #d1d5db',
-                                    fontSize: '0.78rem',
-                                    background: '#fff',
-                                  }}
-                                />
-                              </label>
-                            ))}
-                          </div>
-                        )}
-
-                        {nut.isDrink && (
-                          <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', alignItems: 'center' }}>
-                            {nut.isFood && (
-                              <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#1d4ed8', minWidth: '38px' }}>
-                                İÇECEK:
-                              </span>
-                            )}
-                            {DRINK_NUTRIENTS.map((m) => (
-                              <label
-                                key={`drink-${m.key}`}
-                                style={{
-                                  display: 'flex',
-                                  flexDirection: 'column',
-                                  gap: '2px',
-                                  flex: '1 1 58px',
-                                  maxWidth: '82px',
-                                }}
-                              >
-                                <span
-                                  style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '3px',
-                                    fontSize: '0.68rem',
-                                    fontWeight: 600,
-                                    color: m.color,
-                                  }}
-                                >
-                                  <NutrientIcon type={m.key} size={11} />
-                                  {m.label}
-                                </span>
-                                <input
-                                  type="text"
-                                  placeholder={m.unit}
-                                  value={(nut.drink?.[m.key as keyof DrinkNutrition] as string) || ''}
-                                  onChange={(e) =>
-                                    updateDraft(p, c.name, (cur) => ({
-                                      ...cur,
-                                      nutrition: {
-                                        ...(cur.nutrition || nut),
-                                        isDrink: true,
-                                        drink: {
-                                          ...((cur.nutrition || nut).drink || {}),
-                                          [m.key]: e.target.value,
-                                        },
-                                      },
-                                    }))
-                                  }
-                                  onKeyDown={(e) => {
-                                    if (e.key === 'Enter') handleRowSave(p, c.name);
-                                  }}
-                                  style={{
-                                    width: '100%',
-                                    padding: '4px 6px',
-                                    borderRadius: '6px',
-                                    border: '1px solid #d1d5db',
-                                    fontSize: '0.78rem',
-                                    background: '#fff',
-                                  }}
-                                />
-                              </label>
-                            ))}
-                          </div>
-                        )}
+                            <span
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '3px',
+                                fontSize: '0.68rem',
+                                fontWeight: 600,
+                                color: m.color,
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                              }}
+                              title={`${m.label} (${m.unit})`}
+                            >
+                              <NutrientIcon type={m.key} size={11} />
+                              {m.label}
+                            </span>
+                            <input
+                              type="text"
+                              placeholder={m.unit}
+                              value={(nut[m.key] as string) || ''}
+                              onChange={(e) =>
+                                updateDraft(p, (cur) => ({
+                                  ...cur,
+                                  nutrition: {
+                                    ...(cur.nutrition || nut),
+                                    [m.key]: e.target.value,
+                                  },
+                                }))
+                              }
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') handleRowSave(p);
+                              }}
+                              style={{
+                                width: '100%',
+                                padding: '5px 6px',
+                                borderRadius: '6px',
+                                border: '1px solid #d1d5db',
+                                fontSize: '0.79rem',
+                                background: '#fff',
+                              }}
+                            />
+                          </label>
+                        ))}
                       </div>
 
                       {/* 3. Alerjen Numaraları 1–14 */}
@@ -630,7 +486,7 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                               type="button"
                               title={`${a.id} - ${a.name}`}
                               onClick={() =>
-                                updateDraft(p, c.name, (cur) => {
+                                updateDraft(p, (cur) => {
                                   const prevIds = cur.allergenIds || [];
                                   const nextIds = prevIds.includes(a.id)
                                     ? prevIds.filter((id) => id !== a.id)
@@ -664,7 +520,7 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                         <button
                           type="button"
-                          onClick={() => handleRowSave(p, c.name)}
+                          onClick={() => handleRowSave(p)}
                           style={{
                             width: '100%',
                             padding: '6px 8px',
@@ -681,7 +537,7 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
 
                         <button
                           type="button"
-                          onClick={() => handleRowSyncAll(p, c.name)}
+                          onClick={() => handleRowSyncAll(p)}
                           style={{
                             width: '100%',
                             padding: '5px 8px',
