@@ -83,7 +83,26 @@
       "glutenFree": false
     },
     "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)",
-    "ingredients": []
+    "ingredients": [],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1137",
+        "protein": "34",
+        "fat": "75,4",
+        "carbs": "83,6"
+      }
+    }
   },
   {
     "id": "prod_401f64cmn",
@@ -2892,14 +2911,27 @@
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle ( KARBONHİDRAT DEĞERİ 97 )",
-    "ingredients": [
-      "El Yapımı Burger Köftesi",
-      "Marul",
-      "Turşu",
-      "Domates",
-      "Mevsim Yeşilliği ve Patates"
-    ]
+    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)",
+    "ingredients": [],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1137",
+        "protein": "34",
+        "fat": "75,4",
+        "carbs": "83,6"
+      }
+    }
   },
   {
     "id": "prod_l55rpz5uf",
@@ -4998,20 +5030,33 @@
     "name": "HAMBURGER",
     "price": 220,
     "imageUrl": "/assets/hamburger.jpg",
-    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle servis edilir",
+    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates",
     "badges": {
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle... (KARBONHİDRAT DEĞERİ: 97)",
-    "ingredients": [
-      "El Yapımı Burger Köftesi",
-      "Marul",
-      "Turşu",
-      "Domates",
-      "Mevsim Yeşilliği ve Patates"
-    ]
+    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)",
+    "ingredients": [],
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      12,
+      14
+    ],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1137",
+        "protein": "34",
+        "fat": "75,4",
+        "carbs": "83,6"
+      }
+    }
   },
   {
     "id": "prod_idmri4cia",
@@ -6571,13 +6616,33 @@
     "name": "HAMBURGER",
     "price": 220,
     "imageUrl": "/assets/hamburger.jpg",
-    "shortDescription": "El yapımı Hamburger Köftesi, Marul, Domates yanında ve Patates Tava ile servis edilir.",
+    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates",
     "badges": {
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El yapımı Hamburger Köftesi, Marul, Domates yanında ve Patates Tava ile servis edilir."
+    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      12,
+      14
+    ],
+    "ingredients": [],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1137",
+        "protein": "34",
+        "fat": "75,4",
+        "carbs": "83,6"
+      }
+    }
   },
   {
     "id": "prod_83j2b252z",
@@ -7602,13 +7667,33 @@
     "name": "HAMBURGER",
     "price": 220,
     "imageUrl": "/assets/hamburger.jpg",
-    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)\n\n",
+    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates",
     "badges": {
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
     },
-    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)\n\n"
+    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      12,
+      14
+    ],
+    "ingredients": [],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1137",
+        "protein": "34",
+        "fat": "75,4",
+        "carbs": "83,6"
+      }
+    }
   },
   {
     "id": "prod_eu6hp2pyi",
@@ -9844,12 +9929,33 @@
     "categoryId": "cat_61w95vm7z",
     "name": "HAMBURGER",
     "price": 220,
-    "imageUrl": "/assets/hamburger.jpg?v=1794316947853",
-    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)\n\n",
+    "imageUrl": "/assets/hamburger.jpg",
+    "shortDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates",
     "badges": {
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
+    },
+    "longDescription": "El Yapımı Burger Köftesi, Marul, Turşu, Domates, Mevsim Yeşilliği ve Patates İle karbonhidrat değeri( 97 g)",
+    "allergenIds": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      12,
+      14
+    ],
+    "ingredients": [],
+    "nutrition": {
+      "isFood": true,
+      "isDrink": false,
+      "food": {
+        "calories": "1137",
+        "protein": "34",
+        "fat": "75,4",
+        "carbs": "83,6"
+      }
     }
   },
   {
