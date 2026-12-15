@@ -5044,7 +5044,8 @@
       "protein": "7,5",
       "fat": "27,8",
       "carbs": "43,2"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_l1yeiu835",
@@ -5070,7 +5071,8 @@
       "protein": "7,4",
       "fat": "27,5",
       "carbs": "42,8"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_2lvqevdku",
@@ -5096,7 +5098,8 @@
       "protein": "6,2",
       "fat": "30,5",
       "carbs": "53,5"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_gn6rvs2ow",
@@ -5201,7 +5204,8 @@
       "protein": "11,5",
       "fat": "28,4",
       "carbs": "95,5"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_ivj7sb1ib",
@@ -5229,7 +5233,8 @@
       "protein": "13,8",
       "fat": "34,8",
       "carbs": "112,5"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_17rltzh0e",
@@ -5303,7 +5308,8 @@
       "protein": "6,5",
       "fat": "24,2",
       "carbs": "59,8"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_czhrzna4d",
@@ -5330,7 +5336,8 @@
       "protein": "9",
       "fat": "32,4",
       "carbs": "51,6"
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_j4k4d907g",
@@ -5344,7 +5351,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_0z02syzz8",
@@ -5358,7 +5366,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "isActive": false
   },
   {
     "id": "prod_f5h1lt4wc",
