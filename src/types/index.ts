@@ -50,6 +50,7 @@ export interface Product {
   allergens?: string[];
   allergenIds?: number[];
   nutrition?: ProductNutrition;
+  isActive?: boolean;
   weight?: string;
   badges: {
     vegetarian?: boolean;

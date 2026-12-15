@@ -14,6 +14,7 @@ interface QuickNutritionTableProps {
   onSaveSingle: (updatedProduct: Product) => Promise<boolean>;
   onSyncAllergenNutritionAll: (sourceProduct: Product) => Promise<number>;
   onSaveBatch: (updatedMap: Record<string, Product>) => Promise<boolean>;
+  onToggleActive: (product: Product) => Promise<void>;
   onEditProduct: (product: Product) => void;
   onAddProduct: (categoryId: string) => void;
   onEditCategory: (category: Category) => void;
@@ -29,6 +30,7 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
   onSaveSingle,
   onSyncAllergenNutritionAll,
   onSaveBatch,
+  onToggleActive,
   onEditProduct,
   onAddProduct,
   onEditCategory,
@@ -318,19 +320,23 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                   const status = rowStatus[p.id];
                   const nut = working.nutrition || getInitialNutrition(p);
                   const selectedAllergens = working.allergenIds || [];
+                  const isPublished = p.isActive !== false;
 
                   return (
                     <div
                       key={p.id}
                       style={{
-                        background: '#fff',
+                        background: isPublished ? '#fff' : '#f8fafc',
                         borderRadius: '10px',
                         padding: '10px 12px',
                         border: status
                           ? '2px solid #28a745'
                           : isDirty
                             ? '2px solid var(--color-primary)'
-                            : '1px solid #e5e7eb',
+                            : isPublished
+                              ? '1px solid #e5e7eb'
+                              : '1.5px dashed #cbd5e1',
+                        opacity: isPublished ? 1 : 0.72,
                         display: 'grid',
                         gridTemplateColumns: 'minmax(185px, 1.1fr) minmax(390px, 2.3fr) minmax(290px, 1.5fr) 128px',
                         gap: '12px',
@@ -339,19 +345,60 @@ const QuickNutritionTable: React.FC<QuickNutritionTableProps> = ({
                     >
                       {/* 1. Ürün Adı, Foto & Fiyat */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                        <img
-                          src={p.imageUrl}
-                          alt={p.name}
-                          loading="lazy"
-                          style={{
-                            width: '48px',
-                            height: '48px',
-                            borderRadius: '8px',
-                            objectFit: 'cover',
-                            flexShrink: 0,
-                            background: '#eee',
-                          }}
-                        />
+                        <div style={{ position: 'relative', width: '48px', height: '48px', flexShrink: 0 }}>
+                          <img
+                            src={p.imageUrl}
+                            alt={p.name}
+                            loading="lazy"
+                            style={{
+                              width: '48px',
+                              height: '48px',
+                              borderRadius: '8px',
+                              objectFit: 'cover',
+                              background: '#eee',
+                              filter: isPublished ? 'none' : 'grayscale(80%)',
+                            }}
+                          />
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const nextActive = p.isActive === false;
+                              await onToggleActive(p);
+                              setDrafts((prev) => {
+                                if (!prev[p.id]) return prev;
+                                const updatedDraft = { ...prev[p.id] };
+                                if (nextActive) {
+                                  delete updatedDraft.isActive;
+                                } else {
+                                  updatedDraft.isActive = false;
+                                }
+                                return { ...prev, [p.id]: updatedDraft };
+                              });
+                            }}
+                            title={isPublished ? 'Yayında — Yayından kaldırmak için tıklayın' : 'Yayın dışı — Tekrar yayına almak için tıklayın'}
+                            aria-label={isPublished ? 'Yayından kaldır' : 'Yayına al'}
+                            style={{
+                              position: 'absolute',
+                              top: -4,
+                              left: -4,
+                              width: '19px',
+                              height: '19px',
+                              borderRadius: '5px',
+                              background: isPublished ? '#16a34a' : '#fff',
+                              border: isPublished ? '1.5px solid #fff' : '1.5px solid #64748b',
+                              color: '#fff',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: '0.7rem',
+                              fontWeight: 800,
+                              cursor: 'pointer',
+                              boxShadow: '0 1px 4px rgba(0,0,0,0.25)',
+                            }}
+                          >
+                            {isPublished ? '✓' : ''}
+                          </button>
+                        </div>
                         <div style={{ minWidth: 0, flex: 1 }}>
                           <div
                             style={{

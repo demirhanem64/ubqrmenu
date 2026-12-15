@@ -30,11 +30,11 @@ export const getCategoriesByBusiness = async (businessId: string): Promise<Categ
 };
 
 export const getProductsByCategory = async (categoryId: string): Promise<Product[]> => {
-  return (productsData as Product[]).filter(p => p.categoryId === categoryId);
+  return (productsData as Product[]).filter(p => p.categoryId === categoryId && p.isActive !== false);
 };
 
 export const getProductById = async (productId: string): Promise<Product | undefined> => {
-  return (productsData as Product[]).find(p => p.id === productId);
+  return (productsData as Product[]).find(p => p.id === productId && p.isActive !== false);
 };
 
 export const saveDataLocally = async (type: 'businesses' | 'categories' | 'products' | 'settings', data: any) => {

@@ -132,6 +132,9 @@ const TestPage: React.FC = () => {
     if (out.allergens && out.allergens.length > 0) {
       delete out.allergens;
     }
+    if (out.isActive !== false) {
+      delete out.isActive;
+    }
     return out;
   };
 
@@ -349,6 +352,37 @@ const TestPage: React.FC = () => {
       setSaveMessage('❌ Eşitlenirken hata oluştu.');
     }
     setIsSaving(false);
+  };
+
+  const handleToggleProductActive = async (product: Product) => {
+    const nextActive = product.isActive === false;
+    const updatedAllProducts = allProducts.map((p) => {
+      if (p.id !== product.id) return p;
+      if (nextActive) {
+        const copy = { ...p };
+        delete copy.isActive;
+        return copy;
+      }
+      return { ...p, isActive: false };
+    });
+
+    const success = await saveDataLocally('products', updatedAllProducts);
+    if (success) {
+      setAllProducts(updatedAllProducts);
+      setQuickSaveStatus((prev) => ({
+        ...prev,
+        [product.id]: nextActive ? '✓ Yayına alındı' : '⏸ Yayından kaldırıldı',
+      }));
+      setTimeout(() => {
+        setQuickSaveStatus((prev) => {
+          const copy = { ...prev };
+          delete copy[product.id];
+          return copy;
+        });
+      }, 2000);
+    } else {
+      alert('Yayın durumu kaydedilirken hata oluştu.');
+    }
   };
 
   const handleQuickPriceSave = async (product: Product, applyToAllBusinesses: boolean = false) => {
@@ -1001,6 +1035,18 @@ const TestPage: React.FC = () => {
           </div>
 
           <div style={{ marginTop: 'var(--space-sm)' }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem', fontWeight: 600, padding: '8px 12px', borderRadius: '8px', background: editingProduct.isActive !== false ? '#f0fdf4' : '#f8fafc', border: editingProduct.isActive !== false ? '1px solid #86efac' : '1px solid #cbd5e1', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={editingProduct.isActive !== false}
+                onChange={e => handleProductChange('isActive', e.target.checked ? true : false)}
+                style={{ width: '16px', height: '16px', accentColor: '#16a34a' }}
+              />
+              {editingProduct.isActive !== false ? '✓ Ürün Yayında (Müşteri menüsünde görünür)' : 'Ürün Yayından Kaldırıldı (Müşteri menüsünde gizli)'}
+            </label>
+          </div>
+
+          <div style={{ marginTop: 'var(--space-sm)' }}>
             <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '6px' }}>Özel Etiketler:</label>
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.9rem' }}>
@@ -1076,6 +1122,7 @@ const TestPage: React.FC = () => {
           onSaveSingle={handleSaveSingleProduct}
           onSyncAllergenNutritionAll={handleSyncAllergenNutritionAll}
           onSaveBatch={handleSaveBatchProducts}
+          onToggleActive={handleToggleProductActive}
           onEditProduct={openEditProduct}
           onAddProduct={addNewProduct}
           onEditCategory={setEditingCategory}
@@ -1112,21 +1159,29 @@ const TestPage: React.FC = () => {
                 const statusMsg = quickSaveStatus[p.id];
                 const cardAllergens = getProductAllergenIds(p);
                 const cardNutrients = getNutrientItems(p.nutrition);
+                const isPublished = p.isActive !== false;
 
                 return (
                   <div
                     key={p.id}
                     style={{
                       position: 'relative',
-                      background: '#fff',
+                      background: isPublished ? '#fff' : '#f8fafc',
                       borderRadius: '12px',
                       overflow: 'hidden',
                       boxShadow: 'var(--shadow-sm)',
-                      border: statusMsg ? '2px solid #28a745' : isPriceDirty ? '2px solid var(--color-primary)' : '1px solid rgba(0,0,0,0.06)',
+                      border: statusMsg
+                        ? '2px solid #28a745'
+                        : isPriceDirty
+                          ? '2px solid var(--color-primary)'
+                          : isPublished
+                            ? '1px solid rgba(0,0,0,0.06)'
+                            : '1.5px dashed #cbd5e1',
+                      opacity: isPublished ? 1 : 0.72,
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
-                      transition: 'border-color 0.2s ease'
+                      transition: 'border-color 0.2s ease, opacity 0.2s ease'
                     }}
                   >
                     <div>
@@ -1135,8 +1190,59 @@ const TestPage: React.FC = () => {
                           src={p.imageUrl}
                           alt={p.name}
                           loading="lazy"
-                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            display: 'block',
+                            filter: isPublished ? 'none' : 'grayscale(80%)'
+                          }}
                         />
+                        <button
+                          type="button"
+                          onClick={() => handleToggleProductActive(p)}
+                          title={isPublished ? 'Yayında — Geçici olarak yayından kaldırmak için tiki kaldırın' : 'Yayın dışı — Tekrar yayına almak için tıklayın'}
+                          aria-label={isPublished ? 'Yayından kaldır' : 'Yayına al'}
+                          style={{
+                            position: 'absolute',
+                            top: 8,
+                            left: 8,
+                            width: '24px',
+                            height: '24px',
+                            borderRadius: '6px',
+                            background: isPublished ? '#16a34a' : 'rgba(255,255,255,0.92)',
+                            border: isPublished ? '2px solid #ffffff' : '2px solid #64748b',
+                            color: '#fff',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '0.85rem',
+                            fontWeight: 800,
+                            lineHeight: 1,
+                            cursor: 'pointer',
+                            boxShadow: '0 2px 6px rgba(0,0,0,0.28)'
+                          }}
+                        >
+                          {isPublished ? '✓' : ''}
+                        </button>
+                        {!isPublished && (
+                          <span
+                            style={{
+                              position: 'absolute',
+                              bottom: 6,
+                              left: 8,
+                              background: 'rgba(15, 23, 42, 0.82)',
+                              color: '#fff',
+                              fontSize: '0.64rem',
+                              fontWeight: 700,
+                              letterSpacing: '0.03em',
+                              padding: '2px 7px',
+                              borderRadius: '6px'
+                            }}
+                          >
+                            YAYIN DIŞI
+                          </span>
+                        )}
                         <button
                           onClick={() => openEditProduct(p)}
                           style={{
