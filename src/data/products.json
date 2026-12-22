@@ -15698,5 +15698,31 @@
       "Sucuklu",
       "kaşarlı tost yanında patates kızartması"
     ]
+  },
+  {
+    "id": "prod_hjk9u593w",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "MARGARİTA PİZZA",
+    "price": 200,
+    "imageUrl": "/assets/MARGARİTA PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Pizza Sosu ve Domates\n",
+    "badges": {
+      "vegan": false,
+      "vegetarian": false,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Domates İle \n\n",
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "calories": "1424",
+      "protein": "74,8",
+      "fat": "67,3",
+      "carbs": "133,1"
+    }
   }
 ]

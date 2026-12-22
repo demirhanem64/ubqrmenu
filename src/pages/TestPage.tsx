@@ -30,6 +30,10 @@ const TestPage: React.FC = () => {
   const [editingBusiness, setEditingBusiness] = useState<Business | null>(null);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [showCopyPanel, setShowCopyPanel] = useState(false);
+  const [copyTargetBusinessId, setCopyTargetBusinessId] = useState('');
+  const [copyTargetCategoryId, setCopyTargetCategoryId] = useState('');
+  const [copyMessage, setCopyMessage] = useState('');
   
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
@@ -115,6 +119,8 @@ const TestPage: React.FC = () => {
       nutrition: { ...extractUnifiedNutrition(product.nutrition) },
     });
     setSaveMessage('');
+    setShowCopyPanel(false);
+    setCopyMessage('');
   };
 
   const normalizeProductForSave = (prod: Product): Product => {
@@ -354,6 +360,84 @@ const TestPage: React.FC = () => {
     setIsSaving(false);
   };
 
+  const pickDefaultCategoryForBusiness = (targetBizId: string, sourceCategoryId?: string): string => {
+    const targetCats = allCategories
+      .filter((c) => c.businessId === targetBizId)
+      .sort((a, b) => a.order - b.order);
+    if (targetCats.length === 0) return '';
+    if (sourceCategoryId) {
+      const sourceCat = allCategories.find((c) => c.id === sourceCategoryId);
+      if (sourceCat) {
+        const sourceName = sourceCat.name.trim().toLocaleLowerCase('tr-TR');
+        const matched = targetCats.find(
+          (c) => c.name.trim().toLocaleLowerCase('tr-TR') === sourceName
+        );
+        if (matched) return matched.id;
+      }
+    }
+    return targetCats[0].id;
+  };
+
+  const handleToggleCopyPanel = () => {
+    if (showCopyPanel) {
+      setShowCopyPanel(false);
+      setCopyMessage('');
+      return;
+    }
+    const defaultBizId =
+      businesses.find((b) => b.id !== editingProduct?.businessId)?.id ||
+      businesses[0]?.id ||
+      '';
+    setCopyTargetBusinessId(defaultBizId);
+    setCopyTargetCategoryId(
+      pickDefaultCategoryForBusiness(defaultBizId, editingProduct?.categoryId)
+    );
+    setCopyMessage('');
+    setShowCopyPanel(true);
+  };
+
+  const handleCopyTargetBusinessChange = (newBizId: string) => {
+    setCopyTargetBusinessId(newBizId);
+    setCopyTargetCategoryId(
+      pickDefaultCategoryForBusiness(newBizId, editingProduct?.categoryId)
+    );
+    setCopyMessage('');
+  };
+
+  const handleCopyProductToTarget = async () => {
+    if (!editingProduct || !copyTargetBusinessId || !copyTargetCategoryId) return;
+    setIsSaving(true);
+    setCopyMessage('');
+    try {
+      const normalized = normalizeProductForSave(editingProduct);
+      const copiedProduct: Product = {
+        ...normalized,
+        id: `prod_${generateId()}`,
+        businessId: copyTargetBusinessId,
+        categoryId: copyTargetCategoryId,
+        ...(normalized.ingredients ? { ingredients: [...normalized.ingredients] } : {}),
+        ...(normalized.allergenIds ? { allergenIds: [...normalized.allergenIds] } : {}),
+        ...(normalized.nutrition ? { nutrition: { ...normalized.nutrition } } : {}),
+        badges: { ...(normalized.badges || {}) },
+        ...(normalized.relatedProductIds ? { relatedProductIds: [...normalized.relatedProductIds] } : {}),
+      };
+      const updatedAllProducts = [...allProducts, copiedProduct];
+      const success = await saveDataLocally('products', updatedAllProducts);
+      if (success) {
+        setAllProducts(updatedAllProducts);
+        const targetBizName =
+          businesses.find((b) => b.id === copyTargetBusinessId)?.name || copyTargetBusinessId;
+        const targetCatName =
+          allCategories.find((c) => c.id === copyTargetCategoryId)?.name || copyTargetCategoryId;
+        setCopyMessage(`✅ "${copiedProduct.name}" → ${targetBizName} / ${targetCatName} altına kopyalandı!`);
+      } else {
+        setCopyMessage('❌ Kopyalanırken hata oluştu.');
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   const handleToggleProductActive = async (product: Product) => {
     const nextActive = product.isActive === false;
     const updatedAllProducts = allProducts.map((p) => {
@@ -484,6 +568,8 @@ const TestPage: React.FC = () => {
       badges: { vegan: false, vegetarian: false, glutenFree: false }
     });
     setSaveMessage('');
+    setShowCopyPanel(false);
+    setCopyMessage('');
   };
 
   if (!selectedBusinessId) {
@@ -1105,12 +1191,144 @@ const TestPage: React.FC = () => {
             <button className="btn btn-primary" onClick={handleApplyToAll} disabled={isSaving} style={{ background: '#28a745', fontSize: '0.85rem' }}>
               🌍 Tümünü İşletmelere Uygula
             </button>
-            <button className="btn" onClick={() => setEditingProduct(null)} style={{ background: '#e0e0e0', color: '#333' }}>
+            <button
+              type="button"
+              className="btn"
+              onClick={handleToggleCopyPanel}
+              disabled={isSaving}
+              style={{ background: '#6f42c1', color: '#fff', fontSize: '0.85rem' }}
+            >
+              📋 Başka Tesise / Kategoriye Kopyala
+            </button>
+            <button
+              className="btn"
+              onClick={() => { setEditingProduct(null); setShowCopyPanel(false); setCopyMessage(''); }}
+              style={{ background: '#e0e0e0', color: '#333' }}
+            >
               İptal
             </button>
             {saveMessage && <span style={{ marginLeft: '10px', fontSize: '0.9rem' }}>{saveMessage}</span>}
               <button className="btn" onClick={handleDeleteProduct} style={{ background: '#dc3545', color: '#fff', marginLeft: 'auto' }}>🗑️ Sil</button>
             </div>
+
+          {showCopyPanel && (() => {
+            const targetCats = allCategories
+              .filter((c) => c.businessId === copyTargetBusinessId)
+              .sort((a, b) => a.order - b.order);
+            const hasDuplicateInTarget =
+              Boolean(copyTargetCategoryId) &&
+              allProducts.some(
+                (p) =>
+                  p.categoryId === copyTargetCategoryId &&
+                  p.name.trim().toLocaleLowerCase('tr-TR') ===
+                    editingProduct.name.trim().toLocaleLowerCase('tr-TR')
+              );
+
+            return (
+              <div
+                style={{
+                  marginTop: '12px',
+                  padding: '12px',
+                  background: '#f5f3ff',
+                  border: '1.5px solid #c4b5fd',
+                  borderRadius: '10px',
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#4c1d95', marginBottom: '2px' }}>
+                  📋 Ürünü Başka Tesise / Kategoriye Kopyala
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#6b7280', marginBottom: '10px' }}>
+                  Resim, fiyat, açıklama, besin değerleri ve alerjenler birebir kopyalanır.
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px', color: '#374151' }}>
+                      Hedef Tesis:
+                    </label>
+                    <select
+                      value={copyTargetBusinessId}
+                      onChange={(e) => handleCopyTargetBusinessChange(e.target.value)}
+                      style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #c4b5fd', background: '#fff', fontSize: '0.85rem' }}
+                    >
+                      {businesses.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px', color: '#374151' }}>
+                      Hedef Kategori:
+                    </label>
+                    <select
+                      value={copyTargetCategoryId}
+                      onChange={(e) => {
+                        setCopyTargetCategoryId(e.target.value);
+                        setCopyMessage('');
+                      }}
+                      disabled={targetCats.length === 0}
+                      style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #c4b5fd', background: '#fff', fontSize: '0.85rem' }}
+                    >
+                      {targetCats.length === 0 ? (
+                        <option value="">Bu tesiste kategori yok</option>
+                      ) : (
+                        targetCats.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))
+                      )}
+                    </select>
+                  </div>
+                </div>
+
+                {hasDuplicateInTarget && (
+                  <div
+                    style={{
+                      marginTop: '8px',
+                      padding: '6px 10px',
+                      borderRadius: '6px',
+                      background: '#fef3c7',
+                      border: '1px solid #fcd34d',
+                      color: '#92400e',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    ⚠️ Seçili kategoride &quot;{editingProduct.name}&quot; isimli bir ürün zaten var.
+                  </div>
+                )}
+
+                <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={handleCopyProductToTarget}
+                    disabled={isSaving || !copyTargetBusinessId || !copyTargetCategoryId}
+                    style={{ background: '#6f42c1', color: '#fff', fontSize: '0.85rem', padding: '7px 14px' }}
+                  >
+                    {isSaving ? 'Kopyalanıyor...' : '📋 Bu Kategoriye Kopyala'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => { setShowCopyPanel(false); setCopyMessage(''); }}
+                    style={{ background: '#e5e7eb', color: '#374151', fontSize: '0.82rem', padding: '7px 12px' }}
+                  >
+                    Kapat
+                  </button>
+                  {copyMessage && (
+                    <span style={{ fontSize: '0.82rem', fontWeight: 600, color: copyMessage.startsWith('✅') ? '#15803d' : '#b91c1c' }}>
+                      {copyMessage}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
 </div>
         </div>
       )}
