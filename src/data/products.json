@@ -15724,5 +15724,213 @@
       "fat": "67,3",
       "carbs": "133,1"
     }
+  },
+  {
+    "id": "prod_96k6033f1",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "DÖRT PEYNİRLİ PİZZA",
+    "price": 240,
+    "imageUrl": "/assets/DÖRT PEYNİRLİ PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Cheddar Peynir, Beyaz Peynir ve Çeçil Peyniri",
+    "badges": {
+      "vegan": false,
+      "vegetarian": false,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Cheddar Peynir, Beyaz Peynir ve Çeçil Peyniri ile ( KARBONHİDRAT DEĞERİ 138,75 )",
+    "ingredients": [
+      "Pizza Peyniri",
+      "Cheddar Peynir",
+      "Beyaz Peynir ve Çeçil Peyniri"
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8
+    ],
+    "nutrition": {
+      "calories": "2203",
+      "protein": "105,7",
+      "fat": "140,4",
+      "carbs": "127,7"
+    }
+  },
+  {
+    "id": "prod_ygslrf1rw",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "MEXİCAN PİZZA",
+    "price": 240,
+    "imageUrl": "/assets/MEXİCAN PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Sucuk, Mantar, Jelepon Biber, Mısır, Domates ve Acı Sos",
+    "badges": {
+      "vegan": false,
+      "vegetarian": false,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Sucuk, Mantar, Jelepon Biber, Mısır, Domates ve Acı Sos ile ( KARBONHİDRAT DEĞERİ 186,81 )",
+    "ingredients": [
+      "Pizza Peyniri",
+      "Sucuk",
+      "Mantar",
+      "Jelepon Biber",
+      "Mısır",
+      "Domates ve Acı Sos"
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "calories": "1485",
+      "protein": "74,6",
+      "fat": "68,9",
+      "carbs": "144,1"
+    }
+  },
+  {
+    "id": "prod_rozfkau92",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "SUCUKLU PİZZA",
+    "price": 220,
+    "imageUrl": "/assets/SUCUKLU PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk",
+    "badges": {
+      "vegan": false,
+      "vegetarian": false,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Pizza Sosu ve Sucuk İle \n\n",
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9
+    ],
+    "nutrition": {
+      "calories": "1694",
+      "protein": "87,5",
+      "fat": "95,4",
+      "carbs": "122,4"
+    }
+  },
+  {
+    "id": "prod_3k4riqwzh",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "VEJETERYAN PİZZA",
+    "price": 200,
+    "imageUrl": "/assets/VEJETERYAN PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Napoliten Sos, Domates, Mantar, Biber, Mısır ve Zeytin",
+    "badges": {
+      "vegan": false,
+      "vegetarian": true,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Napoliten Sos, Domates, Mantar, Biber, Mısır ve Zeytin İle ( KARBONHİDRAT DEĞERİ 170,29 )",
+    "ingredients": [
+      "Pizza Peyniri",
+      "Napoliten Sos",
+      "Domates",
+      "Mantar",
+      "Biber",
+      "Mısır ve Zeytin"
+    ],
+    "allergenIds": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "nutrition": {
+      "calories": "1455",
+      "protein": "74,5",
+      "fat": "68",
+      "carbs": "139,1"
+    }
+  },
+  {
+    "id": "prod_1qpe1hjhk",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "BARBEKÜ SOSLU TAVUK PİZZA",
+    "price": 220,
+    "imageUrl": "/assets/BARBEKÜ SOSLU TAVUK PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Barbekü Soslu Tavuk Parçaları, Biber, Mısır, Mantar ve Domates",
+    "badges": {
+      "vegan": false,
+      "vegetarian": false,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Barbekü Soslu Tavuk Parçaları, Biber, Mısır, Mantar ve Domates ile ( KARBONHİDRAT DEĞERİ 184,65 )",
+    "ingredients": [
+      "Pizza Peyniri",
+      "Barbekü Soslu Tavuk Parçaları",
+      "Biber",
+      "Mısır",
+      "Mantar ve Domates"
+    ],
+    "allergenIds": [
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "calories": "1730",
+      "protein": "120,3",
+      "fat": "72,5",
+      "carbs": "149,3"
+    }
+  },
+  {
+    "id": "prod_ukvz6yo45",
+    "businessId": "biz_pgxu887bi",
+    "categoryId": "cat_mkpi1qlqm",
+    "name": "KARIŞIK PİZZA",
+    "price": 240,
+    "imageUrl": "/assets/KARIŞIK PİZZA.jpg",
+    "shortDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır, Zeytin, Sucuk, Sosis ve Salam",
+    "badges": {
+      "vegan": false,
+      "vegetarian": false,
+      "glutenFree": false
+    },
+    "longDescription": "Pizza Peyniri, Pizza Sosu, Domates, Mantar, Biber, Mısır, Zeytin, Sucuk, Sosis ve Salam İle",
+    "ingredients": [
+      "Pizza Peyniri",
+      "Pizza Sosu",
+      "Domates",
+      "Mantar",
+      "Biber",
+      "Mısır",
+      "Zeytin",
+      "Sucuk",
+      "Sosis ve Salam"
+    ],
+    "allergenIds": [
+      1,
+      4,
+      6,
+      8,
+      9,
+      12
+    ],
+    "nutrition": {
+      "calories": "1930",
+      "protein": "97,4",
+      "fat": "110,6",
+      "carbs": "140"
+    }
   }
 ]
