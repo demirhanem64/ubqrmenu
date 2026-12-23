@@ -3,6 +3,7 @@ import type { Business, Product, Category, Settings } from '../types';
 import { getBusinesses, saveDataLocally } from '../services/dataService';
 import BusinessCard from '../components/BusinessCard';
 import QuickNutritionTable from '../components/QuickNutritionTable';
+import AllProductsPriceTable, { type BulkPriceUpdates } from '../components/AllProductsPriceTable';
 import { ALLERGENS, AllergenIcon, getProductAllergenIds } from '../constants/allergens';
 import {
   NUTRIENTS,
@@ -23,7 +24,8 @@ const TestPage: React.FC = () => {
   
   const [selectedBusinessId, setSelectedBusinessId] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('ALL');
-  const [adminViewMode, setAdminViewMode] = useState<'cards' | 'nutrition'>('cards');
+  const [adminViewMode, setAdminViewMode] = useState<'cards' | 'nutrition' | 'allPrices'>('cards');
+  const [showAllProductsPrice, setShowAllProductsPrice] = useState(false);
   const [quickPrices, setQuickPrices] = useState<Record<string, string>>({});
   const [quickSaveStatus, setQuickSaveStatus] = useState<Record<string, string>>({});
   
@@ -331,6 +333,27 @@ const TestPage: React.FC = () => {
     return success;
   };
 
+  const handleSaveBulkPricesByName = async (
+    updates: BulkPriceUpdates
+  ): Promise<boolean> => {
+    const updatedAllProducts = allProducts.map((p) => {
+      if (updates.byId && updates.byId[p.id] !== undefined) {
+        return { ...p, price: updates.byId[p.id] };
+      }
+      const key = p.name.trim().toLocaleLowerCase('tr-TR');
+      if (updates.byName && updates.byName[key] !== undefined) {
+        return { ...p, price: updates.byName[key] };
+      }
+      return p;
+    });
+    const success = await saveDataLocally('products', updatedAllProducts);
+    if (success) {
+      setAllProducts(updatedAllProducts);
+      setQuickPrices({});
+    }
+    return success;
+  };
+
   const handleModalSyncAllergenNutrition = async () => {
     if (!editingProduct) return;
     setIsSaving(true);
@@ -572,6 +595,32 @@ const TestPage: React.FC = () => {
     setCopyMessage('');
   };
 
+  if (!selectedBusinessId && showAllProductsPrice) {
+    return (
+      <div className="container" style={{ maxWidth: '1500px', width: '96%', paddingBottom: 'var(--space-2xl)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: 'var(--space-md) 0', borderBottom: '1px solid #e5e5e5', marginBottom: 'var(--space-md)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <button
+              className="btn"
+              onClick={() => setShowAllProductsPrice(false)}
+              style={{ background: '#333', color: '#fff', padding: '6px 14px', fontSize: '0.9rem' }}
+            >
+              ← Tesis Seçimi
+            </button>
+            <h1 style={{ margin: 0, fontSize: '1.5rem' }}>💰 Tüm Ürünler (Toplu Fiyat Güncelleme)</h1>
+          </div>
+        </div>
+
+        <AllProductsPriceTable
+          businesses={businesses}
+          categories={allCategories}
+          allProducts={allProducts}
+          onSaveBulkPrices={handleSaveBulkPricesByName}
+        />
+      </div>
+    );
+  }
+
   if (!selectedBusinessId) {
     return (
       <div className="container" style={{ maxWidth: '1500px', width: '96%', paddingBottom: 'var(--space-2xl)' }}>
@@ -580,9 +629,19 @@ const TestPage: React.FC = () => {
           İşletmenin menüsünü düzenlemek için işletme kartına tıklayın. Sadece işletme detaylarını düzenlemek için "DÜZENLEMEK İÇİN TIKLA" butonuna basın.
         </p>
         
-        <div style={{ marginBottom: 'var(--space-xl)' }}>
+        <div style={{ marginBottom: 'var(--space-xl)', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <button
+            className="btn"
+            onClick={() => setShowAllProductsPrice(true)}
+            style={{ background: '#16a34a', color: '#fff', fontWeight: 700, padding: '10px 18px', boxShadow: '0 2px 8px rgba(22,163,74,0.28)' }}
+          >
+             💰 Tüm Ürünler (Toplu Fiyat)
+          </button>
           <button className="btn" onClick={() => setEditingSettings(settings || {})} style={{ background: '#6c757d', color: '#fff' }}>
              ⚙️ Genel Ayarlar (Duyuru & Reklam)
+          </button>
+          <button className="btn btn-primary" onClick={addNewBusiness}>
+            + Yeni İşletme Ekle
           </button>
         </div>
 
@@ -652,10 +711,6 @@ const TestPage: React.FC = () => {
             </div>
           </div>
         )}
-
-        <button className="btn btn-primary" onClick={addNewBusiness} style={{ marginBottom: 'var(--space-xl)' }}>
-          + Yeni İşletme Ekle
-        </button>
 
         {editingBusiness && (
 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
@@ -829,6 +884,22 @@ const TestPage: React.FC = () => {
             >
               ⚡ Hızlı Alerjen & Besin Tablosu
             </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setAdminViewMode('allPrices')}
+              style={{
+                padding: '6px 14px',
+                borderRadius: '8px',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                background: adminViewMode === 'allPrices' ? '#16a34a' : 'transparent',
+                color: adminViewMode === 'allPrices' ? '#fff' : '#555',
+                boxShadow: adminViewMode === 'allPrices' ? '0 1px 4px rgba(22,163,74,0.28)' : 'none',
+              }}
+            >
+              💰 Tüm Ürünler (Toplu Fiyat)
+            </button>
           </div>
 
           <button className="btn btn-primary" onClick={addNewCategory} style={{ padding: '8px 16px', fontSize: '0.9rem' }}>
@@ -844,6 +915,7 @@ const TestPage: React.FC = () => {
       )}
 
       {/* Yatay Kategori Sekmeleri */}
+      {adminViewMode !== 'allPrices' && (
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: 'var(--space-lg)', padding: '12px', background: '#fff', borderRadius: '12px', boxShadow: 'var(--shadow-sm)', alignItems: 'center' }}>
         <button
           className="btn"
@@ -918,6 +990,7 @@ const TestPage: React.FC = () => {
           );
         })}
       </div>
+      )}
 
       {editingCategory && (
 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
@@ -1333,7 +1406,14 @@ const TestPage: React.FC = () => {
         </div>
       )}
 
-      {adminViewMode === 'nutrition' ? (
+      {adminViewMode === 'allPrices' ? (
+        <AllProductsPriceTable
+          businesses={businesses}
+          categories={allCategories}
+          allProducts={allProducts}
+          onSaveBulkPrices={handleSaveBulkPricesByName}
+        />
+      ) : adminViewMode === 'nutrition' ? (
         <QuickNutritionTable
           categories={visibleCategories}
           allProducts={allProducts}

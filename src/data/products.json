@@ -1,23 +1,5 @@
 [
   {
-    "id": "p-1",
-    "businessId": "kent-park-tesisleri",
-    "categoryId": "c-kahvaltilar",
-    "name": "Serpme Kahvaltı",
-    "shortDescription": "2 kişilik zengin serpme kahvaltı",
-    "longDescription": "Ezine peyniri, kaşar peyniri, tulum peyniri, yeşil ve siyah zeytin, ev yapımı reçeller, bal, kaymak, tereyağı, sahanda yumurta, patates kızartması, domates, salatalık, yeşillikler ve sınırsız çay.",
-    "price": 440,
-    "imageUrl": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&q=80&w=800",
-    "allergens": [
-      "Süt ürünleri",
-      "Yumurta",
-      "Gluten"
-    ],
-    "badges": {
-      "vegetarian": true
-    }
-  },
-  {
     "id": "p-2",
     "businessId": "kent-park-tesisleri",
     "categoryId": "c-ana-yemekler",
@@ -49,56 +31,6 @@
       "Köz Biber",
       "Mevsim Yeşilliği ve Pilav"
     ]
-  },
-  {
-    "id": "p-3",
-    "businessId": "atikapinar-tesisleri",
-    "categoryId": "c-sicak-icecekler",
-    "name": "Türk Kahvesi",
-    "shortDescription": "Taze çekilmiş kurukahveci",
-    "price": 45,
-    "imageUrl": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&q=80&w=800",
-    "badges": {
-      "vegan": true,
-      "glutenFree": true
-    },
-    "allergenIds": [],
-    "nutrition": {
-      "calories": "19",
-      "protein": "0,2",
-      "fat": "0,1",
-      "carbs": "4,4",
-      "caffeine": "60",
-      "salt": "0"
-    }
-  },
-  {
-    "id": "prod_0gi55ti0g",
-    "businessId": "kent-park-tesisleri",
-    "categoryId": "c-kahvaltilar",
-    "name": "Açık Büfe",
-    "price": 1000,
-    "imageUrl": "/assets/1704925161.png",
-    "shortDescription": "Kahvaltı 1000 lira",
-    "badges": {
-      "vegan": false,
-      "vegetarian": false,
-      "glutenFree": true
-    }
-  },
-  {
-    "id": "prod_3256y4jzt",
-    "businessId": "atikapinar-tesisleri",
-    "categoryId": "c-tatlilar",
-    "name": "Açık Büfe",
-    "price": 1000,
-    "imageUrl": "/assets/placeholder.jpg",
-    "shortDescription": "Kahvaltı 1000 lira",
-    "badges": {
-      "vegan": false,
-      "vegetarian": false,
-      "glutenFree": false
-    }
   },
   {
     "id": "prod_d5qu90z9v",
@@ -1294,7 +1226,7 @@
     "id": "prod_w22r4v9og",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_qj522cbdm",
-    "name": "FRAMBUAZLI TRİLİÇE",
+    "name": "FRAMBUAZLI TRİLEÇE",
     "price": 150,
     "imageUrl": "/assets/FRAMBUAZLI TRİLİÇE.jpg",
     "shortDescription": "",
@@ -1302,7 +1234,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_a20975qiu",
@@ -1712,7 +1645,7 @@
     "id": "prod_8nbt0fzgz",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_lomuouxxz",
-    "name": "CAFE MOCHA",
+    "name": "CAFFE MOCHA",
     "price": 85,
     "imageUrl": "/assets/CAFE MOCHA.jpeg",
     "shortDescription": "",
@@ -2752,7 +2685,7 @@
     "id": "prod_grp1z574w",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_jv305gbqp",
-    "name": "COMBO SEPETİ",
+    "name": "COMBO TABAĞI",
     "price": 250,
     "imageUrl": "/assets/COMBO SEPETİ.jpg",
     "shortDescription": "Sigara Böreği, Soğan Halkası, Parmak patates, Nugget, Sosis, Sucuk",
@@ -2781,7 +2714,7 @@
     "id": "prod_p16bx7dn8",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_jv305gbqp",
-    "name": "CAJUN TAVUK SEPETİ",
+    "name": "CAJUN TAVUK TABAĞI",
     "price": 230,
     "imageUrl": "/assets/CAJUN TAVUK SEPETİ.jpeg",
     "shortDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates",
@@ -5692,7 +5625,7 @@
     "id": "prod_3onfvozbj",
     "businessId": "kent-park-tesisleri",
     "categoryId": "cat_5nvi90igx",
-    "name": "FİLTER COFFEE",
+    "name": "FİLTRE KAHVE",
     "price": 80,
     "imageUrl": "/assets/FİLTRE KAHVE.jpg",
     "shortDescription": "",
@@ -8517,7 +8450,7 @@
     "id": "prod_1snbcxuv1",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_w5p400fiy",
-    "name": "ADAÇAYI",
+    "name": "ADA ÇAYI",
     "price": 100,
     "imageUrl": "/assets/ADA ÇAYI.jpg",
     "shortDescription": "",
@@ -8972,7 +8905,7 @@
     "id": "prod_bcfqexz3c",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_acmfiwt0b",
-    "name": "CAFE MOCHA",
+    "name": "CAFFE MOCHA",
     "price": 85,
     "imageUrl": "/assets/CAFE MOCHA.jpeg",
     "shortDescription": "",
@@ -9120,7 +9053,7 @@
     "id": "prod_qhr8gvhbi",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_acmfiwt0b",
-    "name": "FİLTER COFFE",
+    "name": "FİLTRE KAHVE",
     "price": 80,
     "imageUrl": "/assets/FİLTRE KAHVE.jpg",
     "shortDescription": "",
@@ -9852,7 +9785,7 @@
     "id": "prod_b3hh73768",
     "businessId": "biz_zjqmlwkxd",
     "categoryId": "cat_ofbru5h4l",
-    "name": "CAFE MOCHA",
+    "name": "CAFFE MOCHA",
     "price": 85,
     "imageUrl": "/assets/CAFE MOCHA.jpeg",
     "shortDescription": "",
@@ -11852,7 +11785,7 @@
     "id": "prod_0kkcp0ogk",
     "businessId": "biz_09b54021r",
     "categoryId": "cat_ax3hp0gwz",
-    "name": "CAJUN TAVUK SEPETİ",
+    "name": "CAJUN TAVUK TABAĞI",
     "price": 230,
     "imageUrl": "/assets/CAJUN TAVUK SEPETİ.jpeg",
     "shortDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates",
@@ -11879,7 +11812,7 @@
     "id": "prod_83jed8y00",
     "businessId": "biz_09b54021r",
     "categoryId": "cat_ax3hp0gwz",
-    "name": "COMBO SEPETİ",
+    "name": "COMBO TABAĞI",
     "price": 250,
     "imageUrl": "/assets/COMBO SEPETİ.jpg",
     "shortDescription": "Sigara Böreği, Soğan Halkası, Parmak patates, Nugget, Sosis, Sucuk",
@@ -12361,7 +12294,7 @@
     "id": "prod_cm9r3ov3t",
     "businessId": "biz_09b54021r",
     "categoryId": "cat_svqxeug31",
-    "name": "CAFE MOCHA",
+    "name": "CAFFE MOCHA",
     "price": 85,
     "imageUrl": "/assets/CAFE MOCHA.jpeg",
     "shortDescription": "",
@@ -14165,7 +14098,7 @@
     "id": "prod_kj9t3mgbf",
     "businessId": "biz_hz78mwcad",
     "categoryId": "cat_cjttf45qi",
-    "name": "CAJUN TAVUK SEPETİ",
+    "name": "CAJUN TAVUK TABAĞI",
     "price": 230,
     "imageUrl": "/assets/CAJUN TAVUK SEPETİ.jpeg",
     "shortDescription": "Kajun Baharatı İle Panelenmiş Piliç Parçaları ve Patates",
@@ -15030,9 +14963,9 @@
     "id": "prod_c32ipr8n0",
     "businessId": "biz_hz78mwcad",
     "categoryId": "cat_enlahg42l",
-    "name": "FİLTER COFFEE",
+    "name": "FİLTRE KAHVE",
     "price": 80,
-    "imageUrl": "/assets/FİLTRE KAHVE.jpg?v=1794317910191",
+    "imageUrl": "/assets/FİLTRE KAHVE.jpg",
     "shortDescription": "",
     "badges": {
       "vegan": false,
