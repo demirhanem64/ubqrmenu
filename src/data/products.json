@@ -1170,7 +1170,7 @@
     "id": "prod_e79g732k1",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_qj522cbdm",
-    "name": "MUZLU MAGNOLİA",
+    "name": "MAGNOLYA MUZLU",
     "price": 150,
     "imageUrl": "/assets/MUZLU MAGNOLİA.jpg",
     "shortDescription": "",
@@ -1178,13 +1178,14 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_4vt5oq1br",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_qj522cbdm",
-    "name": "ÇİLEKLİ MAGNOLİA",
+    "name": "MAGNOLYA ÇİLEKLİ",
     "price": 150,
     "imageUrl": "/assets/ÇİLEKLİ MAGNOLİA.jpg",
     "shortDescription": "",
@@ -1192,7 +1193,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_53c4a5cei",
@@ -2118,7 +2120,7 @@
     "id": "prod_iixbeh2iw",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_3oaslsryz",
-    "name": "FUSE TEA MANGO",
+    "name": "FUSE TEA MANGO & ANANAS",
     "price": 70,
     "imageUrl": "/assets/FUSE TEA MANGO.jpg",
     "shortDescription": "",
@@ -2126,7 +2128,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_dsnltvy7o",
@@ -2661,7 +2664,7 @@
     "id": "prod_lufu6wc6h",
     "businessId": "atikapinar-tesisleri",
     "categoryId": "cat_jv305gbqp",
-    "name": "PATATES TABAĞI",
+    "name": "PATATES TAVA",
     "price": 100,
     "imageUrl": "/assets/PATATES TABAĞI.png",
     "shortDescription": "",
@@ -3189,7 +3192,7 @@
     "id": "prod_l9p53ekcs",
     "businessId": "kent-park-tesisleri",
     "categoryId": "cat_r2ww3yvdc",
-    "name": "NARLI SODA",
+    "name": "MEYVELİ SODA NAR",
     "price": 50,
     "imageUrl": "/assets/NARLI SODA.jpeg",
     "shortDescription": "",
@@ -3197,7 +3200,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_8njy2riew",
@@ -7743,7 +7747,7 @@
     "id": "prod_qdutb2spr",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_14fnsqu2r",
-    "name": "MAGNOLİA ÇİLEKLİ",
+    "name": "MAGNOLYA ÇİLEKLİ",
     "price": 150,
     "imageUrl": "/assets/ÇİLEKLİ MAGNOLİA.jpg",
     "shortDescription": "",
@@ -7751,7 +7755,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_t9tn2u6qr",
@@ -7782,7 +7787,7 @@
     "id": "prod_73loxo9la",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_14fnsqu2r",
-    "name": "KARIŞIK ÇEREZ",
+    "name": "ÇEREZ TABAĞI",
     "price": 150,
     "imageUrl": "/assets/ÇEREZ TABAĞI.jpg",
     "shortDescription": "",
@@ -7790,7 +7795,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_rej5r3lp8",
@@ -7853,7 +7859,7 @@
     "id": "prod_i08ubvnp6",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_14fnsqu2r",
-    "name": "MAGNOLİA MUZLU",
+    "name": "MAGNOLYA MUZLU",
     "price": 150,
     "imageUrl": "/assets/MUZLU MAGNOLİA.jpg",
     "shortDescription": "",
@@ -7861,7 +7867,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_ww1k8xea0",
@@ -8231,7 +8238,7 @@
     "id": "prod_ad7wirzdl",
     "businessId": "biz_pgxu887bi",
     "categoryId": "cat_ia0ziegwp",
-    "name": "FUSE TEA MANGO",
+    "name": "FUSE TEA MANGO & ANANAS",
     "price": 70,
     "imageUrl": "/assets/FUSE TEA MANGO.jpg",
     "shortDescription": "",
@@ -8239,7 +8246,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_a4f9dbtkj",
@@ -9583,7 +9591,7 @@
     "id": "prod_83j2b252z",
     "businessId": "biz_zjqmlwkxd",
     "categoryId": "cat_sv2uali58",
-    "name": "PATATES TABAĞI",
+    "name": "PATATES TAVA",
     "price": 100,
     "imageUrl": "/assets/PATATES TABAĞI.png",
     "shortDescription": "",
@@ -11870,7 +11878,7 @@
     "id": "prod_z4aetbkju",
     "businessId": "biz_09b54021r",
     "categoryId": "cat_ax3hp0gwz",
-    "name": "PATATES TABAĞI",
+    "name": "PATATES TAVA",
     "price": 100,
     "imageUrl": "/assets/PATATES TABAĞI.png",
     "shortDescription": "",
@@ -12591,7 +12599,7 @@
     "id": "prod_r6ilkhso5",
     "businessId": "biz_09b54021r",
     "categoryId": "cat_8zf9lg9yt",
-    "name": "FUSE TEA MANGO",
+    "name": "FUSE TEA MANGO & ANANAS",
     "price": 70,
     "imageUrl": "/assets/FUSE TEA MANGO.jpg",
     "shortDescription": "",
@@ -12599,7 +12607,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_y11sbccvd",
@@ -12891,7 +12900,7 @@
     "id": "prod_p6x5h7wg1",
     "businessId": "biz_09b54021r",
     "categoryId": "cat_5ewkrekft",
-    "name": "MAGNOLİA ÇİLEKLİ",
+    "name": "MAGNOLYA ÇİLEKLİ",
     "price": 150,
     "imageUrl": "/assets/ÇİLEKLİ MAGNOLİA.jpg",
     "shortDescription": "",
@@ -12899,7 +12908,8 @@
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_9ovpklwby",
@@ -13966,15 +13976,16 @@
     "id": "prod_dcsnv3qne",
     "businessId": "biz_hz78mwcad",
     "categoryId": "cat_eapr2ackf",
-    "name": "NARLI SODA",
+    "name": "MEYVELİ SODA NAR",
     "price": 50,
-    "imageUrl": "/assets/NARLI SODA.jpeg?v=1794316518776",
+    "imageUrl": "/assets/NARLI SODA.jpeg",
     "shortDescription": "",
     "badges": {
       "vegan": false,
       "vegetarian": false,
       "glutenFree": false
-    }
+    },
+    "allergenIds": []
   },
   {
     "id": "prod_kgjj44kn4",
@@ -14105,7 +14116,7 @@
     "id": "prod_zxnm4tsld",
     "businessId": "biz_hz78mwcad",
     "categoryId": "cat_cjttf45qi",
-    "name": "PATATES TABAĞI",
+    "name": "PATATES TAVA",
     "price": 100,
     "imageUrl": "/assets/PATATES TABAĞI.png",
     "shortDescription": "",
