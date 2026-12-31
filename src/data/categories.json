@@ -544,5 +544,19 @@
     "name": "Makarna & Salatalar",
     "order": 13,
     "imageUrl": "/assets/makarna ve salatalar.jpg?v=1794318707063"
+  },
+  {
+    "id": "cat_4a6eqa19d",
+    "businessId": "biz_i8qqg66wn",
+    "name": "Yiyecekler",
+    "order": 1,
+    "imageUrl": "/assets/burgerler ve pizzalar.jpg?v=1798705804596"
+  },
+  {
+    "id": "cat_zqozokzj7",
+    "businessId": "biz_i8qqg66wn",
+    "name": "İçecekler",
+    "order": 2,
+    "imageUrl": "/assets/sıcak içecekler.jpg?v=1798705838062"
   }
 ]

@@ -60,5 +60,13 @@
     "address": "Kemalöz Mh. İbrahim Tahtakılıç Cad. No:139 Uşak",
     "imageUrl": "/assets/kemlaöz.jpg?v=2",
     "order": 6
+  },
+  {
+    "id": "biz_i8qqg66wn",
+    "name": "Çocuk Kent Kafe Restoran",
+    "description": "",
+    "address": "",
+    "imageUrl": "/assets/çocuk kent.jpg?v=1798705662335",
+    "order": 7
   }
 ]
